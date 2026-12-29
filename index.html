@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ホゥ先生の英語さんぽ - 英検準2級へのやさしい一歩</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Zen Maru Gothic & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF8F0',
+            creamDark: '#F3EAE0',
+            sage: '#6B9080',
+            sageLight: '#E8F0EC',
+            sageDark: '#4D6B5E',
+            warmOrange: '#E07A5F',
+            warmOrangeLight: '#FCECE8',
+            warmOrangeDark: '#C45F44',
+            softYellow: '#F2CC8F',
+            textMain: '#3D405B',
+            textMuted: '#6D7187',
+          },
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 基本スタイルと文字サイズ切替 */
+    :root {
+      --base-font-size: 16px;
+    }
+    html.font-large {
+      --base-font-size: 19px;
+    }
+    html {
+      font-size: var(--base-font-size);
+      background-color: #FDF8F0;
+      color: #3D405B;
+    }
+    body {
+      font-family: 'Zen Maru Gothic', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* ボタンの優しい押し心地 */
+    .btn-push {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 4px 0 rgba(61, 64, 91, 0.15);
+    }
+    .btn-push:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(61, 64, 91, 0.15);
+    }
+    /* ふくろう先生のふわふわアニメーション */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .owl-float {
+      animation: gentleFloat 3.5s ease-in-out infinite;
+    }
+    /* 吹き出しの尻尾 */
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-right: 11px solid #FFFFFF;
+    }
+    @media (max-width: 640px) {
+      .speech-bubble::before {
+        left: -8px;
+        border-right-width: 9px;
+      }
+    }
+    /* 花丸のスタンプ演出 */
+    @keyframes stampPop {
+      0% { transform: scale(2.2) rotate(-15deg); opacity: 0; }
+      70% { transform: scale(0.95) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .stamp-pop {
+      animation: stampPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-textMain">
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-creamDark shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- ロゴ / ホームへ戻る -->
+      <button onclick="navigate('home')" class="flex items-center gap-2 text-left focus:outline-none group">
+        <div class="w-10 h-10 rounded-full bg-sageLight flex items-center justify-center border-2 border-sage/30 group-hover:scale-105 transition">
+          <span class="text-xl">🦉</span>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black text-sageDark leading-tight">ホゥ先生の英語さんぽ</h1>
+          <p class="text-[11px] sm:text-xs text-textMuted font-bold">英検準2級・毎日15分</p>
+        </div>
+      </button>
+
+      <!-- 文字サイズ切替ボタン -->
+      <div class="flex items-center bg-cream rounded-full p-1 border border-creamDark">
+        <button id="btn-font-normal" onclick="setFontSize('normal')" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition bg-sage text-white">
+          ふつう
+        </button>
+        <button id="btn-font-large" onclick="setFontSize('large')" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition text-textMuted hover:text-textMain">
+          おおきい
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 pb-16">
+
+    <!-- ホゥ先生（フクロウ）応援エリア -->
+    <section id="owl-section" class="mb-6 flex items-center gap-3 sm:gap-5">
+      <!-- SVGフクロウキャラクター -->
+      <div class="shrink-0 w-20 h-20 sm:w-24 sm:h-24 owl-float cursor-pointer" onclick="pokeOwl()" title="ホゥ先生をタップすると応援してくれます">
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" aria-label="ホゥ先生">
+          <!-- 体 -->
+          <ellipse cx="60" cy="70" rx="40" ry="42" fill="#6B9080"/>
+          <!-- お腹のクリーム部分 -->
+          <ellipse cx="60" cy="80" rx="28" ry="28" fill="#FDF8F0"/>
+          <!-- お腹の模様 -->
+          <path d="M46 76 Q52 82 58 76 M62 76 Q68 82 74 76 M50 87 Q60 94 70 87" stroke="#A4C3B2" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- 耳（羽角） -->
+          <path d="M26 42 L20 20 L42 32 Z" fill="#4D6B5E"/>
+          <path d="M94 42 L100 20 L78 32 Z" fill="#4D6B5E"/>
+          <!-- 翼 -->
+          <path d="M20 68 Q12 85 28 96 Q32 80 28 65 Z" fill="#4D6B5E"/>
+          <path d="M100 68 Q108 85 92 96 Q88 80 92 65 Z" fill="#4D6B5E"/>
+          <!-- 目の周り -->
+          <circle cx="44" cy="48" r="16" fill="#FFFFFF"/>
+          <circle cx="76" cy="48" r="16" fill="#FFFFFF"/>
+          <!-- 瞳 -->
+          <circle cx="44" cy="48" r="7" fill="#3D405B"/>
+          <circle cx="76" cy="48" r="7" fill="#3D405B"/>
+          <circle cx="46" cy="45" r="2.5" fill="#FFFFFF"/>
+          <circle cx="78" cy="45" r="2.5" fill="#FFFFFF"/>
+          <!-- メガネ（先生らしさ） -->
+          <circle cx="44" cy="48" r="17" fill="none" stroke="#E07A5F" stroke-width="3"/>
+          <circle cx="76" cy="48" r="17" fill="none" stroke="#E07A5F" stroke-width="3"/>
+          <line x1="61" y1="48" x2="59" y2="48" stroke="#E07A5F" stroke-width="3"/>
+          <!-- くちばし -->
+          <path d="M54 57 L66 57 L60 67 Z" fill="#F2CC8F" stroke="#E07A5F" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- ほっぺ -->
+          <ellipse cx="30" cy="60" rx="5" ry="3" fill="#F4A261" opacity="0.5"/>
+          <ellipse cx="90" cy="60" rx="5" ry="3" fill="#F4A261" opacity="0.5"/>
+          <!-- 足 -->
+          <path d="M44 109 L40 115 M48 110 L48 116 M52 109 L56 115" stroke="#E07A5F" stroke-width="3" stroke-linecap="round"/>
+          <path d="M68 109 L64 115 M72 110 L72 116 M76 109 L80 115" stroke="#E07A5F" stroke-width="3" stroke-linecap="round"/>
+          <!-- 博士帽（小さなアクセント） -->
+          <polygon points="60,12 84,22 60,31 36,22" fill="#3D405B"/>
+          <rect x="52" y="24" width="16" height="6" rx="2" fill="#3D405B"/>
+          <line x1="84" y1="22" x2="88" y2="34" stroke="#F2CC8F" stroke-width="2.5"/>
+          <circle cx="88" cy="35" r="2.5" fill="#F2CC8F"/>
+        </svg>
+      </div>
+
+      <!-- 吹き出し -->
+      <div class="relative flex-1 bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-creamDark speech-bubble">
+        <p class="text-xs font-bold text-sage mb-1">ホゥ先生</p>
+        <p id="owl-message" class="text-sm sm:text-base font-bold text-textMain leading-relaxed">
+          今日もいい一日ですね！無理せず、15分だけ楽しく英語にふれてみましょう。
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 1. ホーム画面 ==================== -->
+    <div id="view-home" class="space-y-6">
+      <!-- ステータスサマリーカード -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 border-2 border-creamDark text-center shadow-sm">
+          <p class="text-xs font-bold text-textMuted mb-1">連続学習</p>
+          <p class="text-2xl sm:text-3xl font-black text-warmOrange">
+            <span id="stat-streak">0</span><span class="text-sm sm:text-base ml-1">日</span>
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border-2 border-creamDark text-center shadow-sm">
+          <p class="text-xs font-bold text-textMuted mb-1">累積時間</p>
+          <p class="text-2xl sm:text-3xl font-black text-sageDark">
+            <span id="stat-minutes">0</span><span class="text-sm sm:text-base ml-1">分</span>
+          </p>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl p-4 border-2 border-creamDark text-center shadow-sm">
+          <p class="text-xs font-bold text-textMuted mb-1">復習まち</p>
+          <p class="text-2xl sm:text-3xl font-black text-textMain">
+            <span id="stat-review-count">0</span><span class="text-sm sm:text-base ml-1">問</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 現在のDay & マスター進捗カード -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-creamDark shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block text-xs font-black px-3 py-1 rounded-full bg-warmOrangeLight text-warmOrange mb-1">カリキュラム</span>
+            <h2 class="text-lg sm:text-xl font-black text-textMain">今日は <span id="home-current-day" class="text-warmOrange">Day 1</span> です！</h2>
+          </div>
+          <span id="today-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-creamDark text-textMuted">まだこれから</span>
+        </div>
+
+        <!-- 今日の目標進捗 -->
+        <div>
+          <div class="flex justify-between text-xs text-textMuted font-bold mb-1">
+            <span>今日の15分レッスン：<span id="today-lesson-done">まだ</span></span>
+            <span>1行日記：<span id="today-diary-done">まだ</span></span>
+          </div>
+          <div class="w-full h-3.5 bg-cream rounded-full overflow-hidden border border-creamDark">
+            <div id="today-progress-bar" class="h-full bg-sage transition-all duration-500 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- マスター問題数プログレス -->
+        <div class="pt-2 border-t border-creamDark">
+          <div class="flex justify-between items-center text-xs sm:text-sm font-bold mb-1">
+            <span class="text-sageDark">マスターした問題数</span>
+            <span class="text-textMain"><span id="stat-mastered">0</span> / <span id="stat-total-q">112</span> 問（<span id="stat-mastered-pct">0</span>%）</span>
+          </div>
+          <div class="w-full h-3.5 bg-cream rounded-full overflow-hidden border border-creamDark">
+            <div id="mastered-progress-bar" class="h-full bg-warmOrange transition-all duration-500 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- メインアクションボタン群 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button onclick="startDailyLesson()" class="btn-push w-full bg-warmOrange hover:bg-warmOrangeDark text-white rounded-3xl p-5 sm:p-6 text-left flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-3xl shrink-0">📖</div>
+          <div>
+            <div id="btn-daily-title" class="text-lg sm:text-xl font-black">今日の15分レッスン</div>
+            <div class="text-xs sm:text-sm opacity-95 font-bold mt-0.5">単語4＋熟語2＋文法2（計8問）</div>
+          </div>
+        </button>
+
+        <button onclick="navigate('diary')" class="btn-push w-full bg-sage hover:bg-sageDark text-white rounded-3xl p-5 sm:p-6 text-left flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-3xl shrink-0">✏️</div>
+          <div>
+            <div class="text-lg sm:text-xl font-black">1行英語日記</div>
+            <div class="text-xs sm:text-sm opacity-95 font-bold mt-0.5">えらぶだけでもOK！かんたん作文</div>
+          </div>
+        </button>
+
+        <button onclick="navigate('course')" class="btn-push w-full bg-white hover:bg-sageLight border-2 border-sage/40 text-textMain rounded-3xl p-5 text-left flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-sageLight flex items-center justify-center text-2xl shrink-0">🗺️</div>
+          <div>
+            <div class="text-base sm:text-lg font-black">さんぽコース一覧</div>
+            <div class="text-xs sm:text-sm text-textMuted font-bold mt-0.5">Day 1〜14を選んで学べます</div>
+          </div>
+        </button>
+
+        <button onclick="navigate('review')" class="btn-push w-full bg-white hover:bg-warmOrangeLight border-2 border-warmOrange/40 text-textMain rounded-3xl p-5 text-left flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-warmOrangeLight flex items-center justify-center text-2xl shrink-0">🔁</div>
+          <div class="flex-1">
+            <div class="text-base sm:text-lg font-black">まちがい復習ノート</div>
+            <div class="text-xs sm:text-sm text-textMuted font-bold mt-0.5">にがてな問題を見なおす</div>
+          </div>
+          <span id="btn-review-badge" class="hidden bg-warmOrange text-white text-sm font-black px-3 py-1 rounded-full">0</span>
+        </button>
+
+        <button onclick="navigate('records')" class="sm:col-span-2 btn-push w-full bg-white hover:bg-creamDark border-2 border-creamDark text-textMain rounded-3xl p-5 text-left flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-cream flex items-center justify-center text-2xl shrink-0">💮</div>
+          <div>
+            <div class="text-base sm:text-lg font-black">これまでの記録</div>
+            <div class="text-xs sm:text-sm text-textMuted font-bold mt-0.5">スタンプカード・マスター進捗・日記の思い出</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 2. クイズ画面（レッスン / 復習共通） ==================== -->
+    <div id="view-quiz" class="hidden space-y-5">
+      <!-- 上部バー：戻る・問題番号・目安タイマー -->
+      <div class="flex items-center justify-between gap-2 bg-white rounded-2xl px-4 py-3 border-2 border-creamDark">
+        <button onclick="confirmLeaveQuiz()" class="text-sm font-bold text-textMuted hover:text-textMain flex items-center gap-1 py-1 px-2">
+          ← ホームへ
+        </button>
+        <div class="font-black text-sageDark text-sm sm:text-base">
+          第 <span id="quiz-current">1</span> / <span id="quiz-total">8</span> 問
+        </div>
+        <div class="text-xs sm:text-sm font-bold text-warmOrange bg-warmOrangeLight px-3 py-1 rounded-full">
+          ⏱ <span id="quiz-timer">00:00</span>
+        </div>
+      </div>
+
+      <!-- 進捗バー -->
+      <div class="w-full h-3 bg-creamDark rounded-full overflow-hidden">
+        <div id="quiz-progress-bar" class="h-full bg-warmOrange transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- 問題カード -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-creamDark shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="quiz-category" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-sageLight text-sageDark">単語</span>
+          <div class="flex items-center gap-2">
+            <button onclick="speakCurrentQuestion(1.0)" class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-cream hover:bg-creamDark border border-creamDark flex items-center gap-1">
+              🔊 きく
+            </button>
+            <button onclick="speakCurrentQuestion(0.7)" class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-cream hover:bg-creamDark border border-creamDark flex items-center gap-1">
+              🐢 ゆっくり
+            </button>
+          </div>
+        </div>
+
+        <p id="quiz-prompt" class="text-lg sm:text-2xl font-black text-textMain leading-relaxed"></p>
+        <p id="quiz-sub" class="text-sm sm:text-base font-bold text-textMuted"></p>
+
+        <!-- 選択肢 -->
+        <div id="quiz-options" class="grid grid-cols-1 gap-3 pt-2"></div>
+
+        <!-- 解説エリア（回答後に表示） -->
+        <div id="quiz-feedback" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-3">
+          <div class="flex items-center gap-2">
+            <span id="feedback-icon" class="text-2xl"></span>
+            <span id="feedback-title" class="text-lg sm:text-xl font-black"></span>
+          </div>
+          <p id="feedback-explanation" class="text-sm sm:text-base font-bold leading-relaxed text-textMain"></p>
+          <div class="bg-white/80 rounded-xl p-3 border border-creamDark">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold text-textMuted">例文</span>
+              <div class="flex gap-1.5">
+                <button onclick="speakExample(1.0)" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sageLight text-sageDark hover:opacity-80">🔊 ふつう</button>
+                <button onclick="speakExample(0.7)" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sageLight text-sageDark hover:opacity-80">🐢 ゆっくり</button>
+              </div>
+            </div>
+            <p id="feedback-example-en" class="text-base sm:text-lg font-bold text-sageDark"></p>
+            <p id="feedback-example-ja" class="text-xs sm:text-sm font-bold text-textMuted mt-1"></p>
+          </div>
+          <button id="btn-next-question" onclick="nextQuestion()" class="btn-push w-full bg-sage hover:bg-sageDark text-white font-black text-lg py-4 rounded-2xl mt-2">
+            つぎの問題へ →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. レッスン完了画面 ==================== -->
+    <div id="view-complete" class="hidden">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-creamDark shadow-sm text-center space-y-5">
+        <div class="inline-flex items-center justify-center w-28 h-28 rounded-full bg-warmOrangeLight border-4 border-warmOrange stamp-pop">
+          <span class="text-5xl">💮</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-sageDark">お疲れ様でした！</h2>
+        <p id="complete-message" class="text-base sm:text-lg font-bold text-textMain leading-relaxed"></p>
+        <div class="flex justify-center gap-4 py-2">
+          <div class="bg-cream rounded-2xl px-5 py-3 border border-creamDark">
+            <p class="text-xs font-bold text-textMuted">今回のスコア</p>
+            <p class="text-2xl font-black text-warmOrange"><span id="complete-score">0</span> / <span id="complete-total">8</span></p>
+          </div>
+          <div id="complete-time-box" class="bg-cream rounded-2xl px-5 py-3 border border-creamDark">
+            <p class="text-xs font-bold text-textMuted">累積タイム</p>
+            <p class="text-2xl font-black text-sageDark">+15分</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <button onclick="navigate('diary')" class="btn-push w-full bg-sage hover:bg-sageDark text-white font-black text-lg py-4 rounded-2xl">
+            ✏️ 1行日記を書く
+          </button>
+          <button onclick="navigate('home')" class="btn-push w-full bg-cream hover:bg-creamDark text-textMain font-black text-lg py-4 rounded-2xl border-2 border-creamDark">
+            ホームへもどる
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. 1行英語日記画面 ==================== -->
+    <div id="view-diary" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="navigate('home')" class="text-sm font-bold text-textMuted hover:text-textMain py-2 px-3 bg-white rounded-full border border-creamDark">
+          ← ホームへ
+        </button>
+        <span class="font-black text-sageDark">かんたん1行英語日記</span>
+      </div>
+
+      <!-- テーマ選択 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-creamDark shadow-sm space-y-4">
+        <div>
+          <p class="text-sm font-bold text-textMuted mb-2">① 今日のテーマをえらぶ</p>
+          <div id="diary-theme-tabs" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 穴埋めテンプレート -->
+        <div class="bg-cream rounded-2xl p-5 border-2 border-sage/30 text-center space-y-2">
+          <p id="diary-template-ja" class="text-sm font-bold text-textMuted"></p>
+          <p class="text-xl sm:text-2xl font-black text-sageDark leading-relaxed">
+            <span id="diary-prefix"></span>
+            <span id="diary-blank" class="inline-block min-w-[100px] border-b-4 border-warmOrange text-warmOrange px-2">　　　</span>
+            <span id="diary-suffix"></span>
+          </p>
+        </div>
+
+        <!-- 選べる単語チップ -->
+        <div>
+          <p class="text-sm font-bold text-textMuted mb-2">② ボタンを押してえらぶ（タップするだけ！）</p>
+          <div id="diary-word-chips" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <!-- 自由入力欄 -->
+        <div>
+          <p class="text-sm font-bold text-textMuted mb-2">または、自分で文字を入れてもOKです</p>
+          <input id="diary-custom-input" type="text" oninput="onDiaryCustomInput(this.value)" placeholder="例：good / curry / walking" class="w-full px-4 py-3 rounded-2xl border-2 border-creamDark focus:border-sage focus:outline-none text-lg font-bold bg-cream/50">
+        </div>
+
+        <!-- 提出ボタン -->
+        <button onclick="submitDiary()" class="btn-push w-full bg-warmOrange hover:bg-warmOrangeDark text-white font-black text-lg py-4 rounded-2xl">
+          この1行で保存する！
+        </button>
+
+        <!-- 提出後のホゥ先生フィードバック -->
+        <div id="diary-result" class="hidden bg-sageLight rounded-2xl p-5 border-2 border-sage/40 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-black text-sageDark text-lg">完成した英文：</p>
+            <button onclick="speakDiaryResult()" class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-white text-sageDark border border-sage/30">🔊 読み上げ</button>
+          </div>
+          <p id="diary-completed-en" class="text-xl font-black text-textMain"></p>
+          <p id="diary-owl-comment" class="text-sm sm:text-base font-bold text-textMain leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 5. まちがい復習ノート ==================== -->
+    <div id="view-review" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="navigate('home')" class="text-sm font-bold text-textMuted hover:text-textMain py-2 px-3 bg-white rounded-full border border-creamDark">
+          ← ホームへ
+        </button>
+        <span class="font-black text-warmOrange">まちがい復習ノート</span>
+      </div>
+
+      <div id="review-empty" class="hidden bg-white rounded-3xl p-8 border-2 border-creamDark text-center space-y-3">
+        <div class="text-5xl">🎉</div>
+        <h3 class="text-xl font-black text-sageDark">復習まちの問題はありません！</h3>
+        <p class="text-sm sm:text-base font-bold text-textMuted">素晴らしいですね。この調子で「今日の15分レッスン」を続けましょう！</p>
+      </div>
+
+      <div id="review-content" class="hidden space-y-4">
+        <button onclick="startReviewQuiz()" class="btn-push w-full bg-warmOrange hover:bg-warmOrangeDark text-white font-black text-lg py-4 rounded-2xl">
+          🔁 まとめて再テストする（<span id="review-btn-count">0</span>問）
+        </button>
+        <div id="review-list" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 5.5 さんぽコース（カリキュラム一覧） ==================== -->
+    <div id="view-course" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="navigate('home')" class="text-sm font-bold text-textMuted hover:text-textMain py-2 px-3 bg-white rounded-full border border-creamDark">
+          ← ホームへ
+        </button>
+        <span class="font-black text-sageDark">さんぽコース（全14日）</span>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 border-2 border-creamDark shadow-sm space-y-2">
+        <p class="text-sm sm:text-base font-bold text-textMain">
+          お好きなDayをタップすると、その日の8問（単語4・熟語2・文法2）に挑戦できます。
+        </p>
+        <div class="flex flex-wrap gap-3 text-xs font-bold text-textMuted pt-1">
+          <span>💮 クリア済み</span>
+          <span>🌟 現在のDay</span>
+          <span>🔒 いつでも挑戦OK</span>
+        </div>
+      </div>
+
+      <div id="course-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- ==================== 6. これまでの記録画面 ==================== -->
+    <div id="view-records" class="hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <button onclick="navigate('home')" class="text-sm font-bold text-textMuted hover:text-textMain py-2 px-3 bg-white rounded-full border border-creamDark">
+          ← ホームへ
+        </button>
+        <span class="font-black text-sageDark">これまでの記録</span>
+      </div>
+
+      <!-- マスター状況カード -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-creamDark shadow-sm space-y-3">
+        <h3 class="text-lg sm:text-xl font-black text-textMain">🏆 マスター状況</h3>
+        <div class="flex justify-between text-sm font-bold">
+          <span class="text-sageDark">正解してマスターした問題</span>
+          <span><span id="records-mastered">0</span> / <span id="records-total-q">112</span> 問（<span id="records-mastered-pct">0</span>%）</span>
+        </div>
+        <div class="w-full h-4 bg-cream rounded-full overflow-hidden border border-creamDark">
+          <div id="records-mastered-bar" class="h-full bg-warmOrange transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+        <p class="text-xs font-bold text-textMuted">一度正解した問題は「マスター済み」となり、通常のレッスンでは未正解の問題が優先して出題されます。</p>
+      </div>
+
+      <!-- スタンプカレンダー -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-creamDark shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="calendar-title" class="text-lg sm:text-xl font-black text-textMain"></h3>
+          <span class="text-xs font-bold bg-sageLight text-sageDark px-3 py-1 rounded-full">💮 が学習した日</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-textMuted">
+          <div class="text-warmOrange">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="text-sage">土</div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+      </div>
+
+      <!-- 1行英語日記の履歴 -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-creamDark shadow-sm space-y-4">
+        <h3 class="text-lg sm:text-xl font-black text-textMain">📖 これまでの1行日記</h3>
+        <div id="diary-history-list" class="space-y-3"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- トースト通知（alertの代わり） -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-textMain text-white px-5 py-3 rounded-full font-bold text-sm shadow-lg transition-opacity duration-300"></div>
+
+  <script>
+    // =====================================================
+    // 1. 教材データ（英検3級 → 準2級への橋渡し：合計112問）
+    //    単語60問 / 熟語22問 / 文法30問
+    // =====================================================
+    const QUESTIONS = [
+      // --- 単語問題（60問） ---
+      { id: 'v1', category: '単語', prompt: 'environment', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['環境', '経験', '説明', '健康'], answer: 0, explanation: 'environment（エンバイロメント）は「環境」という意味です。英検準2級の超頻出単語ですよ。', exampleEn: 'We should protect the natural environment.', exampleJa: '私たちは自然環境を守るべきです。' },
+      { id: 'v2', category: '単語', prompt: 'recycle', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['予約する', 'リサイクルする（再利用する）', '招待する', '修理する'], answer: 1, explanation: 'recycle（リサイクル）は「再利用する」。日本語でもおなじみですね。', exampleEn: 'My family always tries to recycle plastic bottles.', exampleJa: '私の家族はいつもペットボトルをリサイクルするようにしています。' },
+      { id: 'v3', category: '単語', prompt: 'suggest', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['忘れる', '提案する', '反対する', '到着する'], answer: 1, explanation: 'suggest（サジェスト）は「提案する・すすめる」という意味です。', exampleEn: 'He suggested going to the new cafe.', exampleJa: '彼は新しいカフェに行くことを提案しました。' },
+      { id: 'v4', category: '単語', prompt: 'borrow', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['貸す', '返す', '借りる', '買う'], answer: 2, explanation: 'borrow（ボロウ）は「（タダで）借りる」。ちなみに「貸す」は lend です。', exampleEn: 'Can I borrow your umbrella?', exampleJa: 'あなたの傘を借りてもいいですか？' },
+      { id: 'v5', category: '単語', prompt: 'convenient', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['不便な', '危険な', '便利な', '高価な'], answer: 2, explanation: 'convenient（コンビニエント）は「便利な」。コンビニと同じ仲間です！', exampleEn: 'Online shopping is very convenient.', exampleJa: 'ネットショッピングはとても便利です。' },
+      { id: 'v6', category: '単語', prompt: 'improve', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['改善する・上達する', '中止する', '説明する', 'あきらめる'], answer: 0, explanation: 'improve（インプルーブ）は「良くする・上達する」。毎日少しずつ英語も improve しますよ。', exampleEn: 'I want to improve my English speaking skills.', exampleJa: '英語を話す力を上達させたいです。' },
+      { id: 'v7', category: '単語', prompt: 'experience', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['経験・体験', '実験', '説明', '予定'], answer: 0, explanation: 'experience（エクスペリエンス）は「経験・体験」です。', exampleEn: 'Traveling in Kyoto was a wonderful experience.', exampleJa: '京都を旅したのは素晴らしい経験でした。' },
+      { id: 'v8', category: '単語', prompt: 'polite', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['怒っている', '礼儀正しい', 'ねむい', 'にぎやかな'], answer: 1, explanation: 'polite（ポライト）は「礼儀正しい・ていねいな」という大切な形容詞です。', exampleEn: 'She is always polite to everyone.', exampleJa: '彼女はいつもみんなに礼儀正しいです。' },
+      { id: 'v9', category: '単語', prompt: 'increase', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['増える', '減る', '止まる', '変わる'], answer: 0, explanation: 'increase（インクリース）は「増える」。反対の「減る」は decrease です。', exampleEn: 'The number of tourists is increasing.', exampleJa: '観光客の数が増えています。' },
+      { id: 'v10', category: '単語', prompt: 'health', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['お金', '健康', '趣味', '天気'], answer: 1, explanation: 'health（ヘルス）は「健康」。「健康な」は healthy（ヘルシー）です。', exampleEn: 'Walking every day is good for your health.', exampleJa: '毎日歩くことは健康に良いです。' },
+      { id: 'v11', category: '単語', prompt: 'decide', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['決める', '探す', '作る', '待つ'], answer: 0, explanation: 'decide（ディサイド）は「決心する・決める」。decide to 〜 の形でよく使われます。', exampleEn: 'I decided to study English for 15 minutes a day.', exampleJa: '1日15分英語を勉強すると決めました。' },
+      { id: 'v12', category: '単語', prompt: 'traditional', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['現代的な', '伝統的な', '国際的な', '個人的な'], answer: 1, explanation: 'traditional（トラディショナル）は「伝統的な」。日本文化を表すときにも使えます。', exampleEn: 'I like traditional Japanese food.', exampleJa: '私は日本の伝統的な食べ物が好きです。' },
+      { id: 'v13', category: '単語', prompt: 'information', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['招待', '情報', '準備', '記憶'], answer: 1, explanation: 'information（インフォメーション）は「情報・案内」。駅やデパートでも見かけますね。', exampleEn: 'Thank you for the useful information.', exampleJa: '役立つ情報をありがとうございます。' },
+      { id: 'v14', category: '単語', prompt: 'abroad', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['田舎に', '海外へ', '自宅に', '近くに'], answer: 1, explanation: 'abroad（アブロード）は「海外へ・外国で」。go abroad（海外へ行く）は定番表現です。', exampleEn: 'My granddaughter wants to study abroad.', exampleJa: '私の孫娘は海外に留学したがっています。' },
+      { id: 'v15', category: '単語', prompt: 'prepare', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['準備する', '片付ける', '応援する', '記念する'], answer: 0, explanation: 'prepare（プリペア）は「準備する」。prepare for 〜 で覚えましょう。', exampleEn: 'She is preparing dinner in the kitchen.', exampleJa: '彼女は台所で夕食の準備をしています。' },
+      { id: 'v16', category: '単語', prompt: 'advice', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['忠告・アドバイス', '冒険', '欠点', '広告'], answer: 0, explanation: 'advice（アドバイス）は「助言」。数えられない名詞なので a piece of advice と言います。', exampleEn: 'Thank you for your kind advice.', exampleJa: 'ご親切なアドバイスをありがとうございます。' },
+      { id: 'v17', category: '単語', prompt: 'allow', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['許可する', '断る', '隠す', '投げる'], answer: 0, explanation: 'allow（アラウ）は「許す・許可する」。allow 人 to 〜 で「人に〜するのを許す」です。', exampleEn: 'My doctor allowed me to travel.', exampleJa: 'お医者さんは私の旅行を許可してくれました。' },
+      { id: 'v18', category: '単語', prompt: 'article', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['記事', '芸術', '到着', '住所'], answer: 0, explanation: 'article（アーティクル）は新聞や雑誌の「記事」という意味です。', exampleEn: 'I read an interesting article this morning.', exampleJa: '今朝、おもしろい記事を読みました。' },
+      { id: 'v19', category: '単語', prompt: 'attend', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['出席する', '攻撃する', '注意する', '引きつける'], answer: 0, explanation: 'attend（アテンド）は会議や授業に「出席する・参加する」という意味です。', exampleEn: 'I will attend the meeting tomorrow.', exampleJa: '私は明日その会議に出席します。' },
+      { id: 'v20', category: '単語', prompt: 'available', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['利用可能な', '高価な', '退屈な', '静かな'], answer: 0, explanation: 'available（アベイラブル）は「手に入る・利用できる・（時間が）空いている」という意味です。', exampleEn: 'Free Wi-Fi is available in this cafe.', exampleJa: 'このカフェでは無料Wi-Fiが利用できます。' },
+      { id: 'v21', category: '単語', prompt: 'avoid', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['避ける', '選ぶ', '信じる', '届ける'], answer: 0, explanation: 'avoid（アボイド）は「避ける」。後ろには 〜ing（動名詞）が来ます。', exampleEn: 'I try to avoid eating too much sugar.', exampleJa: '砂糖のとりすぎを避けるようにしています。' },
+      { id: 'v22', category: '単語', prompt: 'benefit', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['利益・恩恵', '問題', '習慣', '季節'], answer: 0, explanation: 'benefit（ベネフィット）は「良い効果・利益・恩恵」という意味です。', exampleEn: 'Exercise has many health benefits.', exampleJa: '運動には健康上の多くの良い効果があります。' },
+      { id: 'v23', category: '単語', prompt: 'brave', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['勇敢な', '臆病な', '優しい', '賢い'], answer: 0, explanation: 'brave（ブレイブ）は「勇敢な・勇気がある」という意味です。', exampleEn: 'The firefighter was very brave.', exampleJa: 'その消防士はとても勇敢でした。' },
+      { id: 'v24', category: '単語', prompt: 'calm', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['落ち着いた・穏やかな', 'にぎやかな', '急いでいる', '厳しい'], answer: 0, explanation: 'calm（カーム）は「穏やかな・落ち着いた」。海や気持ちに対して使えます。', exampleEn: 'Please stay calm and listen carefully.', exampleJa: '落ち着いて、よく聞いてください。' },
+      { id: 'v25', category: '単語', prompt: 'celebrate', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['祝う', '謝る', '比べる', '確認する'], answer: 0, explanation: 'celebrate（セレブレイト）は「お祝いする」。誕生日や記念日にぴったりですね。', exampleEn: 'We celebrated my wife’s birthday.', exampleJa: '私たちは妻の誕生日をお祝いしました。' },
+      { id: 'v26', category: '単語', prompt: 'century', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['世紀（100年）', '季節', '都市', '文化'], answer: 0, explanation: 'century（センチュリー）は「世紀（100年間）」という意味です。', exampleEn: 'This temple was built in the 17th century.', exampleJa: 'このお寺は17世紀に建てられました。' },
+      { id: 'v27', category: '単語', prompt: 'chance', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['機会・チャンス', '変化', '値段', '住所'], answer: 0, explanation: 'chance（チャンス）は「機会・可能性」という意味です。', exampleEn: 'I had a chance to speak English today.', exampleJa: '今日は英語を話す機会がありました。' },
+      { id: 'v28', category: '単語', prompt: 'comfortable', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['快適な・心地よい', '危険な', '複雑な', '退屈な'], answer: 0, explanation: 'comfortable（カンファタブル）は「快適な・座り心地がいい」という意味です。', exampleEn: 'This chair is very comfortable.', exampleJa: 'この椅子はとても座り心地がいいです。' },
+      { id: 'v29', category: '単語', prompt: 'communicate', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['意思疎通する', '計算する', '集める', '完成させる'], answer: 0, explanation: 'communicate（コミュニケート）は「伝え合う・意思疎通する」です。', exampleEn: 'It is fun to communicate with people around the world.', exampleJa: '世界中の人々と交流するのは楽しいです。' },
+      { id: 'v30', category: '単語', prompt: 'compare', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['比べる', '隠す', '運ぶ', '忘れる'], answer: 0, explanation: 'compare（コンペア）は「比較する・比べる」という意味です。', exampleEn: 'Compare these two pictures carefully.', exampleJa: 'これら2枚の写真をよく比べてみてください。' },
+      { id: 'v31', category: '単語', prompt: 'complain', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['不平を言う', '説明する', '感謝する', '約束する'], answer: 0, explanation: 'complain（コンプレイン）は「不満・文句を言う」。クレームと同じ仲間です。', exampleEn: 'He complained about the cold weather.', exampleJa: '彼は寒い天気について愚痴をこぼしました。' },
+      { id: 'v32', category: '単語', prompt: 'continue', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['続ける', 'やめる', '始める', '急ぐ'], answer: 0, explanation: 'continue（コンティニュー）は「続ける・継続する」。まさに今の学習のことですね！', exampleEn: 'Please continue studying a little every day.', exampleJa: '毎日少しずつ勉強を続けてくださいね。' },
+      { id: 'v33', category: '単語', prompt: 'create', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['創り出す', '壊す', '借りる', '選ぶ'], answer: 0, explanation: 'create（クリエイト）は「新しく作り出す・創造する」という意味です。', exampleEn: 'She loves to create original recipes.', exampleJa: '彼女はオリジナルのレシピを作るのが大好きです。' },
+      { id: 'v34', category: '単語', prompt: 'crowd', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['群衆・人混み', '雲', '森', '橋'], answer: 0, explanation: 'crowd（クラウド）は「人混み・群衆」。形容詞は crowded（混雑した）です。', exampleEn: 'There was a large crowd at the station.', exampleJa: '駅には大きな人混みがありました。' },
+      { id: 'v35', category: '単語', prompt: 'culture', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['文化', '自然', '経済', '科学'], answer: 0, explanation: 'culture（カルチャー）は「文化」。カルチャーセンターのカルチャーです。', exampleEn: 'I am interested in British culture.', exampleJa: '私はイギリスの文化に興味があります。' },
+      { id: 'v36', category: '単語', prompt: 'customer', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['お客さま', '店員', '運転手', '先生'], answer: 0, explanation: 'customer（カスタマー）はお店の「お客さま・顧客」です。', exampleEn: 'The shop has many regular customers.', exampleJa: 'そのお店には常連客がたくさんいます。' },
+      { id: 'v37', category: '単語', prompt: 'daily', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['毎日の', '週に一度の', '年に一度の', '特別な'], answer: 0, explanation: 'daily（デイリー）は「毎日の・日々の」。daily life（日常生活）でよく使います。', exampleEn: 'Reading is part of my daily routine.', exampleJa: '読書は私の日課の一部です。' },
+      { id: 'v38', category: '単語', prompt: 'damage', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['損害・ダメージ', 'ご褒美', '合図', '発見'], answer: 0, explanation: 'damage（ダメージ）は「損害を与える・傷つける」という意味です。', exampleEn: 'The typhoon caused serious damage.', exampleJa: 'その台風は大きな被害をもたらしました。' },
+      { id: 'v39', category: '単語', prompt: 'decrease', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['減る', '増える', '伸びる', '回る'], answer: 0, explanation: 'decrease（ディクリース）は「減少する」。反対の increase とセットで覚えましょう。', exampleEn: 'The population is slowly decreasing.', exampleJa: '人口は少しずつ減っています。' },
+      { id: 'v40', category: '単語', prompt: 'delicious', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['おいしい', 'からい', 'すっぱい', 'にがい'], answer: 0, explanation: 'delicious（デリシャス）は「とてもおいしい」という便利な言葉です。', exampleEn: 'This local soba is very delicious.', exampleJa: 'この地元のおそばはとてもおいしいです。' },
+      { id: 'v41', category: '単語', prompt: 'depend', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['頼る・次第である', '反対する', '急ぐ', '笑う'], answer: 0, explanation: 'depend（ディペンド）は depend on 〜 で「〜に頼る／〜次第である」です。', exampleEn: 'It depends on the weather tomorrow.', exampleJa: 'それは明日の天気次第です。' },
+      { id: 'v42', category: '単語', prompt: 'describe', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['描写する・説明する', '忘れる', '消す', '注文する'], answer: 0, explanation: 'describe（ディスクライブ）は言葉で「詳しく説明する・描写する」です。', exampleEn: 'Can you describe your hometown?', exampleJa: 'あなたの故郷について説明してくれますか？' },
+      { id: 'v43', category: '単語', prompt: 'discover', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['発見する', '失くす', '修理する', '貸す'], answer: 0, explanation: 'discover（ディスカバー）は「見つけ出す・発見する」。cover（覆い）を取るイメージです。', exampleEn: 'I discovered a nice bakery near my house.', exampleJa: '家の近くに素敵なパン屋さんを見つけました。' },
+      { id: 'v44', category: '単語', prompt: 'discuss', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['話し合う', '黙る', '歌う', '書く'], answer: 0, explanation: 'discuss（ディスカス）は「議論する・話し合う」。後ろに about をつけないのがポイントです。', exampleEn: 'Let’s discuss our weekend plan.', exampleJa: '週末の計画について話し合いましょう。' },
+      { id: 'v45', category: '単語', prompt: 'effort', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['努力', '幸運', '休憩', '失敗'], answer: 0, explanation: 'effort（エフォート）は「努力・頑張り」。make an effort で「努力する」です。', exampleEn: 'Your daily effort will bring good results.', exampleJa: 'あなたの毎日の努力は良い結果をもたらします。' },
+      { id: 'v46', category: '単語', prompt: 'encourage', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['励ます', '叱る', '驚く', '困らせる'], answer: 0, explanation: 'encourage（エンカレッジ）は「勇気づける・励ます」。ホゥ先生の得意技です！', exampleEn: 'My teacher always encourages me.', exampleJa: '先生はいつも私を励ましてくれます。' },
+      { id: 'v47', category: '単語', prompt: 'energy', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['元気・エネルギー', '静けさ', '重さ', '距離'], answer: 0, explanation: 'energy（エナジー）は「エネルギー・活力」という意味です。', exampleEn: 'A good sleep gives me energy.', exampleJa: 'ぐっすり眠ると元気がわいてきます。' },
+      { id: 'v48', category: '単語', prompt: 'especially', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['特に', 'めったに', '突然', 'ようやく'], answer: 0, explanation: 'especially（エスペシャリー）は「特に・とりわけ」という意味です。', exampleEn: 'I like autumn, especially the red leaves.', exampleJa: '私は秋、特に紅葉が好きです。' },
+      { id: 'v49', category: '単語', prompt: 'expect', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['期待する・予期する', '後悔する', '無視する', '謝る'], answer: 0, explanation: 'expect（エクスペクト）は「〜を予期する・楽しみに待つ」という意味です。', exampleEn: 'We expect warm weather next week.', exampleJa: '来週は暖かい天気を予想しています。' },
+      { id: 'v50', category: '単語', prompt: 'explain', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['説明する', '隠す', '投げる', '買う'], answer: 0, explanation: 'explain（エクスプレイン）は「わかりやすく説明する」という意味です。', exampleEn: 'Could you explain that one more time?', exampleJa: 'それをもう一度説明していただけますか？' },
+      { id: 'v51', category: '単語', prompt: 'famous', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['有名な', '珍しい', '普通の', '安い'], answer: 0, explanation: 'famous（フェイマス）は「有名な」。be famous for 〜（〜で有名だ）は頻出です。', exampleEn: 'Aizu is famous for its castle and history.', exampleJa: '会津はお城と歴史で有名です。' },
+      { id: 'v52', category: '単語', prompt: 'foreign', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['外国の', '地元の', '古い', '近い'], answer: 0, explanation: 'foreign（フォーリン）は「外国の」。foreign language（外国語）でよく使います。', exampleEn: 'Learning a foreign language is exciting.', exampleJa: '外国語を学ぶのはワクワクしますね。' },
+      { id: 'v53', category: '単語', prompt: 'future', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['将来・未来', '過去', '現在', '昨日'], answer: 0, explanation: 'future（フューチャー）は「未来・将来」。in the future（将来は）で覚えましょう。', exampleEn: 'I want to visit London in the future.', exampleJa: '将来、ロンドンを訪れてみたいです。' },
+      { id: 'v54', category: '単語', prompt: 'government', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['政府', '会社', '学校', '病院'], answer: 0, explanation: 'government（ガバメント）は「政府」。長文読解でもよく登場します。', exampleEn: 'The government started a new project.', exampleJa: '政府は新しい計画を始めました。' },
+      { id: 'v55', category: '単語', prompt: 'habit', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['習慣', '約束', '地図', '手紙'], answer: 0, explanation: 'habit（ハビット）は「習慣・くせ」。good habit（良い習慣）ですね！', exampleEn: 'Studying every morning is a good habit.', exampleJa: '毎朝勉強するのは良い習慣です。' },
+      { id: 'v56', category: '単語', prompt: 'hobby', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['趣味', '仕事', '宿題', '日記'], answer: 0, explanation: 'hobby（ホビー）は「趣味」。自己紹介でも大活躍する単語です。', exampleEn: 'My hobby is gardening.', exampleJa: '私の趣味はガーデニングです。' },
+      { id: 'v57', category: '単語', prompt: 'imagine', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['想像する', '確認する', '捨てる', '運ぶ'], answer: 0, explanation: 'imagine（イマジン）は「想像する」。名曲のタイトルでもおなじみですね。', exampleEn: 'Can you imagine life without smartphones?', exampleJa: 'スマホのない生活を想像できますか？' },
+      { id: 'v58', category: '単語', prompt: 'important', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['大切な・重要な', '簡単な', '退屈な', '危険な'], answer: 0, explanation: 'important（インポータント）は「重要な・大切な」という基本かつ頻出単語です。', exampleEn: 'Health is the most important thing.', exampleJa: '健康はいちばん大切なものです。' },
+      { id: 'v59', category: '単語', prompt: 'include', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['含む', '除く', '変える', '測る'], answer: 0, explanation: 'include（インクルード）は「含む」。朝食込み（Breakfast included）などで見かけます。', exampleEn: 'The price includes tax and breakfast.', exampleJa: 'その料金には税金と朝食が含まれています。' },
+      { id: 'v60', category: '単語', prompt: 'invite', sub: '次の英単語の意味として最も近いものはどれでしょう？', options: ['招待する', '断る', '忘れる', '返す'], answer: 0, explanation: 'invite（インバイト）は「招待する・招く」。名詞は invitation（招待状）です。', exampleEn: 'She invited us to tea.', exampleJa: '彼女は私たちをお茶に招待してくれました。' },
+
+      // --- 熟語問題（22問） ---
+      { id: 'p1', category: '熟語', prompt: 'take care (   ) my dog', sub: '「私の犬の世話をする」という意味にするには？', options: ['of', 'at', 'on', 'with'], answer: 0, explanation: 'take care of 〜 で「〜の世話をする・大切にする」という意味です。', exampleEn: 'I take care of my dog every morning.', exampleJa: '私は毎朝犬の世話をしています。' },
+      { id: 'p2', category: '熟語', prompt: 'look (   ) my glasses', sub: '「メガネを探す」という意味にするには？', options: ['for', 'at', 'up', 'into'], answer: 0, explanation: 'look for 〜 で「〜を探す」。look at（〜を見る）との違いに気をつけましょう。', exampleEn: 'I am looking for my reading glasses.', exampleJa: '老眼鏡を探しています。' },
+      { id: 'p3', category: '熟語', prompt: 'give (   ) smoking', sub: '「タバコをやめる・あきらめる」にするには？', options: ['up', 'in', 'off', 'out'], answer: 0, explanation: 'give up で「あきらめる・やめる」。後ろは名詞または 〜ing が来ます。', exampleEn: 'Never give up your dreams!', exampleJa: '夢をあきらめないでください！' },
+      { id: 'p4', category: '熟語', prompt: 'be interested (   ) history', sub: '「歴史に興味がある」という意味にするには？', options: ['in', 'on', 'for', 'to'], answer: 0, explanation: 'be interested in 〜 で「〜に興味がある」という超定番の熟語です。', exampleEn: 'I am very interested in Japanese history.', exampleJa: '私は日本史にとても興味があります。' },
+      { id: 'p5', category: '熟語', prompt: 'be good (   ) cooking', sub: '「料理が得意だ」という意味にするには？', options: ['at', 'in', 'for', 'of'], answer: 0, explanation: 'be good at 〜 で「〜が得意だ・上手だ」という意味になります。', exampleEn: 'My wife is good at cooking.', exampleJa: '私の妻は料理が得意です。' },
+      { id: 'p6', category: '熟語', prompt: 'be proud (   ) you', sub: '「あなたを誇りに思う」という意味にするには？', options: ['of', 'to', 'at', 'by'], answer: 0, explanation: 'be proud of 〜 で「〜を誇りに思う・自慢に思う」です。', exampleEn: 'I am very proud of your hard work.', exampleJa: 'あなたの頑張りをとても誇りに思います。' },
+      { id: 'p7', category: '熟語', prompt: 'be afraid (   ) dogs', sub: '「犬がこわい」という意味にするには？', options: ['of', 'with', 'about', 'for'], answer: 0, explanation: 'be afraid of 〜 で「〜をこわがる・恐れる」という意味です。', exampleEn: 'Do not be afraid of making mistakes.', exampleJa: '間違いを恐れないでくださいね。' },
+      { id: 'p8', category: '熟語', prompt: 'depend (   ) the weather', sub: '「天気次第だ」という意味にするには？', options: ['on', 'in', 'at', 'to'], answer: 0, explanation: 'depend on 〜 で「〜次第である・〜に頼る」という意味になります。', exampleEn: 'Our picnic depends on the weather.', exampleJa: 'ピクニックは天気次第です。' },
+      { id: 'p9', category: '熟語', prompt: 'agree (   ) you', sub: '「あなたに賛成です」という意味にするには？', options: ['with', 'to', 'on', 'at'], answer: 0, explanation: 'agree with 人 で「（人の意見）に賛成する」という意味です。', exampleEn: 'I totally agree with you.', exampleJa: '私は完全にあなたに賛成です。' },
+      { id: 'p10', category: '熟語', prompt: 'wait (   ) the bus', sub: '「バスを待つ」という意味にするには？', options: ['for', 'to', 'at', 'of'], answer: 0, explanation: 'wait for 〜 で「〜を待つ」。for を忘れないのがポイントです。', exampleEn: 'We waited for the train for ten minutes.', exampleJa: '私たちは10分間電車を待ちました。' },
+      { id: 'p11', category: '熟語', prompt: 'turn (   ) the TV', sub: '「テレビをつける」という意味にするには？', options: ['on', 'off', 'up', 'down'], answer: 0, explanation: 'turn on で「（電気・テレビを）つける」、turn off で「消す」です。', exampleEn: 'Please turn on the light.', exampleJa: '電気をつけてください。' },
+      { id: 'p12', category: '熟語', prompt: 'get (   ) the bus', sub: '「バスに乗る」という意味にするには？', options: ['on', 'in', 'at', 'to'], answer: 0, explanation: 'バスや電車など立って歩ける乗り物は get on（乗る）、get off（降りる）を使います。', exampleEn: 'Let’s get on the next bus.', exampleJa: '次のバスに乗りましょう。' },
+      { id: 'p13', category: '熟語', prompt: 'put (   ) your coat', sub: '「コートを着る」という意味にするには？', options: ['on', 'off', 'up', 'away'], answer: 0, explanation: 'put on 〜 で「〜を身につける（着る・履く・かける）」です。', exampleEn: 'It is cold, so put on your coat.', exampleJa: '寒いのでコートを着てくださいね。' },
+      { id: 'p14', category: '熟語', prompt: 'take (   ) your shoes', sub: '「靴を脱ぐ」という意味にするには？', options: ['off', 'on', 'in', 'out'], answer: 0, explanation: 'take off 〜 で「（服・靴などを）脱ぐ」。飛行機が「離陸する」という意味もあります。', exampleEn: 'Please take off your shoes here.', exampleJa: 'ここで靴を脱いでください。' },
+      { id: 'p15', category: '熟語', prompt: 'run out (   ) sugar', sub: '「砂糖を切らす」という意味にするには？', options: ['of', 'from', 'with', 'in'], answer: 0, explanation: 'run out of 〜 で「〜を使い果たす・切らす」という準2級頻出熟語です。', exampleEn: 'We ran out of coffee this morning.', exampleJa: '今朝コーヒーを切らしてしまいました。' },
+      { id: 'p16', category: '熟語', prompt: 'in front (   ) the station', sub: '「駅の前に」という意味にするには？', options: ['of', 'to', 'at', 'for'], answer: 0, explanation: 'in front of 〜 で「〜の前に」という意味になります。', exampleEn: 'Let’s meet in front of the station.', exampleJa: '駅前で会いましょう。' },
+      { id: 'p17', category: '熟語', prompt: 'a lot (   ) books', sub: '「たくさんの本」という意味にするには？', options: ['of', 'in', 'on', 'at'], answer: 0, explanation: 'a lot of 〜 で「たくさんの〜」。数えられるもの・ないもの両方に使えます。', exampleEn: 'He has a lot of history books.', exampleJa: '彼は歴史の本をたくさん持っています。' },
+      { id: 'p18', category: '熟語', prompt: 'be ready (   ) the trip', sub: '「旅行の準備ができている」にするには？', options: ['for', 'to', 'with', 'at'], answer: 0, explanation: 'be ready for 〜 で「〜の準備ができている」という意味です。', exampleEn: 'Are you ready for the trip?', exampleJa: '旅行の準備はできていますか？' },
+      { id: 'p19', category: '熟語', prompt: 'be different (   ) mine', sub: '「私と違う」という意味にするには？', options: ['from', 'with', 'to', 'of'], answer: 0, explanation: 'be different from 〜 で「〜と異なる・違う」という意味になります。', exampleEn: 'His opinion is different from mine.', exampleJa: '彼の意見は私と違います。' },
+      { id: 'p20', category: '熟語', prompt: 'be full (   ) people', sub: '「人でいっぱいだ」という意味にするには？', options: ['of', 'with', 'in', 'by'], answer: 0, explanation: 'be full of 〜 で「〜でいっぱいだ・満ちている」です。', exampleEn: 'The park was full of cherry blossoms.', exampleJa: '公園は桜の花でいっぱいでした。' },
+      { id: 'p21', category: '熟語', prompt: 'make sure (   ) lock the door', sub: '「必ずドアに鍵をかける」にするには？', options: ['to', 'of', 'for', 'in'], answer: 0, explanation: 'make sure to 〜 で「必ず〜する・〜することを確かめる」です。', exampleEn: 'Make sure to drink enough water.', exampleJa: '必ず十分に水を飲んでくださいね。' },
+      { id: 'p22', category: '熟語', prompt: 'keep (   ) walking', sub: '「歩き続ける」という意味にするには？', options: ['on', 'off', 'in', 'at'], answer: 0, explanation: 'keep on 〜ing で「〜し続ける」という意味になります。', exampleEn: 'Keep on smiling every day!', exampleJa: '毎日笑顔でい続けましょう！' },
+
+      // --- 文法問題（30問） ---
+      { id: 'g1', category: '文法', prompt: 'I am looking forward to (   ) you again.', sub: '「またお会いできるのを楽しみにしています」', options: ['see', 'seeing', 'saw', 'seen'], answer: 1, explanation: 'look forward to の後ろは「〜ing（動名詞）」が来ます！英検準2級の定番ひっかけ問題です。', exampleEn: 'I am looking forward to seeing you again.', exampleJa: 'またお会いできるのを楽しみにしています。' },
+      { id: 'g2', category: '文法', prompt: 'My father used (   ) tennis every Sunday.', sub: '「父は以前、毎週日曜日にテニスをしていました」', options: ['play', 'to play', 'playing', 'played'], answer: 1, explanation: 'used to ＋動詞の原形 で「以前はよく〜していた」という意味になります。', exampleEn: 'My father used to play tennis every Sunday.', exampleJa: '父は以前、毎週日曜日にテニスをしていました。' },
+      { id: 'g3', category: '文法', prompt: 'This book is (   ) than that one.', sub: '「この本はあの本よりおもしろいです」', options: ['interesting', 'more interesting', 'most interesting', 'interestinger'], answer: 1, explanation: 'interesting のように長い単語の比較級は、前に more をつけて more interesting にします。', exampleEn: 'This book is more interesting than that one.', exampleJa: 'この本はあの本よりおもしろいです。' },
+      { id: 'g4', category: '文法', prompt: 'I have (   ) in Aizu for ten years.', sub: '「私は10年間会津に住んでいます」（現在完了形）', options: ['live', 'living', 'lived', 'lives'], answer: 2, explanation: 'have ＋ 過去分詞（lived）で「ずっと〜している」という現在完了形になります。', exampleEn: 'I have lived in Aizu for ten years.', exampleJa: '私は10年間会津に住んでいます。' },
+      { id: 'g5', category: '文法', prompt: 'It is important (   ) walk every day.', sub: '「毎日歩くことは大切です」', options: ['to', 'for', 'of', 'in'], answer: 0, explanation: 'It is ＋形容詞＋ to ＋動詞の原形 で「〜することは…です」という便利な文の形です。', exampleEn: 'It is important to walk every day.', exampleJa: '毎日歩くことは大切です。' },
+      { id: 'g6', category: '文法', prompt: 'You should (   ) enough water in summer.', sub: '「夏は十分に水を飲むべきです」', options: ['drink', 'to drink', 'drinking', 'drank'], answer: 0, explanation: 'should（〜すべき）などの助動詞の後ろは、いつでも「動詞の原形」です！', exampleEn: 'You should drink enough water in summer.', exampleJa: '夏は十分に水を飲むべきです。' },
+      { id: 'g7', category: '文法', prompt: 'Have you (   ) been to Hokkaido?', sub: '「今までに北海道へ行ったことがありますか？」', options: ['ever', 'yet', 'ago', 'last'], answer: 0, explanation: 'Have you ever been to 〜 ? で「今までに〜へ行ったことがありますか？」とたずねます。', exampleEn: 'Have you ever been to Hokkaido?', exampleJa: '今までに北海道へ行ったことがありますか？' },
+      { id: 'g8', category: '文法', prompt: 'If it (   ) tomorrow, I will stay home.', sub: '「もし明日雨が降ったら、家にいます」', options: ['rain', 'rains', 'will rain', 'rained'], answer: 1, explanation: 'If（もし〜なら）の文の中では、未来のことでも現在形（rains）を使います。', exampleEn: 'If it rains tomorrow, I will stay home.', exampleJa: 'もし明日雨が降ったら、家にいます。' },
+      { id: 'g9', category: '文法', prompt: 'This song is (   ) by many people.', sub: '「この歌は多くの人に愛されています」（受け身）', options: ['love', 'loving', 'loved', 'loves'], answer: 2, explanation: 'be動詞 ＋ 過去分詞（loved）で「〜される（受け身）」の意味になります。', exampleEn: 'This song is loved by many people.', exampleJa: 'この歌は多くの人に愛されています。' },
+      { id: 'g10', category: '文法', prompt: 'Can you tell me (   ) to go to the station?', sub: '「駅への行き方を教えていただけますか？」', options: ['what', 'how', 'who', 'where'], answer: 1, explanation: 'how to 〜 で「〜する方法・やり方」という意味になります。旅行でも役立ちますね！', exampleEn: 'Can you tell me how to go to the station?', exampleJa: '駅への行き方を教えていただけますか？' },
+      { id: 'g11', category: '文法', prompt: 'She finished (   ) her homework.', sub: '「彼女は宿題を終えました」', options: ['do', 'to do', 'doing', 'did'], answer: 2, explanation: 'finish の後ろは必ず「〜ing（動名詞）」が来ます。', exampleEn: 'She finished doing her homework.', exampleJa: '彼女は宿題を終えました。' },
+      { id: 'g12', category: '文法', prompt: 'I want (   ) visit Kyoto next spring.', sub: '「来年の春に京都を訪れたいです」', options: ['to', 'for', 'of', 'in'], answer: 0, explanation: 'want to ＋動詞の原形 で「〜したい」という意味です。', exampleEn: 'I want to visit Kyoto next spring.', exampleJa: '来年の春に京都を訪れたいです。' },
+      { id: 'g13', category: '文法', prompt: 'He enjoys (   ) books at night.', sub: '「彼は夜に本を読むのを楽しんでいます」', options: ['read', 'to read', 'reading', 'reads'], answer: 2, explanation: 'enjoy の後ろも「〜ing（動名詞）」が定番です。', exampleEn: 'He enjoys reading books at night.', exampleJa: '彼は夜に本を読むのを楽しんでいます。' },
+      { id: 'g14', category: '文法', prompt: 'This is the park (   ) I often walk.', sub: '「ここは私がよく散歩する公園です」', options: ['where', 'who', 'which', 'what'], answer: 0, explanation: '場所（the park）を詳しく説明するときは関係副詞 where を使います。', exampleEn: 'This is the park where I often walk.', exampleJa: 'ここは私がよく散歩する公園です。' },
+      { id: 'g15', category: '文法', prompt: 'The man (   ) is talking with Ken is my uncle.', sub: '「ケンと話している男性は私の叔父です」', options: ['who', 'which', 'where', 'when'], answer: 0, explanation: '人（the man）を詳しく説明するときは関係代名詞 who を使います。', exampleEn: 'The man who is talking with Ken is my uncle.', exampleJa: 'ケンと話している男性は私の叔父です。' },
+      { id: 'g16', category: '文法', prompt: 'You must (   ) quiet in the library.', sub: '「図書館では静かにしなければなりません」', options: ['be', 'is', 'are', 'to be'], answer: 0, explanation: 'must の後ろは動詞の原形。形容詞 quiet の前なので be を使います。', exampleEn: 'You must be quiet in the library.', exampleJa: '図書館では静かにしなければなりません。' },
+      { id: 'g17', category: '文法', prompt: 'I have lived here (   ) 2015.', sub: '「私は2015年からここに住んでいます」', options: ['since', 'for', 'in', 'from'], answer: 0, explanation: '特定の年・時点からの「〜以来」は since、期間（「10年間」など）は for を使います。', exampleEn: 'I have lived here since 2015.', exampleJa: '私は2015年からここに住んでいます。' },
+      { id: 'g18', category: '文法', prompt: 'She hasn’t finished lunch (   ).', sub: '「彼女はまだ昼食を終えていません」', options: ['yet', 'already', 'ever', 'never'], answer: 0, explanation: '否定文や疑問文の文末で「まだ」を表すのは yet です。', exampleEn: 'She hasn’t finished lunch yet.', exampleJa: '彼女はまだ昼食を終えていません。' },
+      { id: 'g19', category: '文法', prompt: 'This cake is (   ) by my daughter.', sub: '「このケーキは娘によって作られました」', options: ['make', 'making', 'made', 'makes'], answer: 2, explanation: 'be動詞 ＋ 過去分詞（made）で「作られる・作られた」という受け身になります。', exampleEn: 'This cake was made by my daughter.', exampleJa: 'このケーキは娘によって作られました。' },
+      { id: 'g20', category: '文法', prompt: 'Mt. Fuji is the (   ) mountain in Japan.', sub: '「富士山は日本でいちばん高い山です」', options: ['high', 'higher', 'highest', 'most high'], answer: 2, explanation: '短い単語の最上級は the ＋ 〜est（the highest）にします。', exampleEn: 'Mt. Fuji is the highest mountain in Japan.', exampleJa: '富士山は日本でいちばん高い山です。' },
+      { id: 'g21', category: '文法', prompt: 'He runs as (   ) as his brother.', sub: '「彼は弟と同じくらい速く走ります」', options: ['fast', 'faster', 'fastest', 'more fast'], answer: 0, explanation: 'as ＋原級＋ as で「〜と同じくらい…」という意味になります。', exampleEn: 'He runs as fast as his brother.', exampleJa: '彼は弟と同じくらい速く走ります。' },
+      { id: 'g22', category: '文法', prompt: 'Please stop (   ) and listen to me.', sub: '「話すのをやめて、私の話を聞いてください」', options: ['talk', 'to talk', 'talking', 'talked'], answer: 2, explanation: 'stop 〜ing で「〜するのをやめる」。stop to 〜（〜するために立ち止まる）との違いが大切です。', exampleEn: 'Please stop talking and listen to me.', exampleJa: '話すのをやめて、私の話を聞いてください。' },
+      { id: 'g23', category: '文法', prompt: 'I know the girl (   ) bag is red.', sub: '「私は赤いカバンを持っている女の子を知っています」', options: ['who', 'whose', 'which', 'what'], answer: 1, explanation: '「〜の（所有）」をつなぐ関係代名詞は whose です。', exampleEn: 'I know the girl whose bag is red.', exampleJa: '私は赤いカバンを持っている女の子を知っています。' },
+      { id: 'g24', category: '文法', prompt: 'There (   ) many tourists in the town yesterday.', sub: '「昨日、その町にはたくさんの観光客がいました」', options: ['was', 'were', 'is', 'are'], answer: 1, explanation: 'past（yesterday）かつ複数（many tourists）なので were を使います。', exampleEn: 'There were many tourists in the town yesterday.', exampleJa: '昨日、その町にはたくさんの観光客がいました。' },
+      { id: 'g25', category: '文法', prompt: 'I was (   ) when I heard the news.', sub: '「そのニュースを聞いたとき、私は驚きました」', options: ['surprise', 'surprising', 'surprised', 'surprises'], answer: 2, explanation: '人の感情（「驚いた」）を表すときは過去分詞の surprised を使います。', exampleEn: 'I was surprised when I heard the news.', exampleJa: 'そのニュースを聞いたとき、私は驚きました。' },
+      { id: 'g26', category: '文法', prompt: 'This movie is very (   ).', sub: '「この映画はとてもわくわくします」', options: ['excite', 'exciting', 'excited', 'excites'], answer: 1, explanation: 'モノ・コトの性質（「わくわくさせる」）を表すときは 〜ing（exciting）を使います。', exampleEn: 'This movie is very exciting.', exampleJa: 'この映画はとてもわくわくします。' },
+      { id: 'g27', category: '文法', prompt: 'Would you like (   ) a cup of tea?', sub: '「お茶を一杯いかがですか？」', options: ['to have', 'having', 'have', 'had'], answer: 0, explanation: 'Would you like to 〜 ? でていねいに「〜はいかがですか？」とすすめます。', exampleEn: 'Would you like to have a cup of tea?', exampleJa: 'お茶を一杯いかがですか？' },
+      { id: 'g28', category: '文法', prompt: 'My son made me (   ) early.', sub: '「息子は私を早起きさせました」', options: ['wake up', 'to wake up', 'waking up', 'woke up'], answer: 0, explanation: 'make 人 ＋動詞の原形 で「人に〜させる」という表現になります。', exampleEn: 'My son made me wake up early.', exampleJa: '息子は私を早起きさせました。' },
+      { id: 'g29', category: '文法', prompt: 'I am too tired (   ) walk anymore.', sub: '「疲れすぎて、もう歩けません」', options: ['to', 'for', 'so', 'that'], answer: 0, explanation: 'too ＋形容詞＋ to ＋動詞の原形 で「〜すぎて…できない」という意味です。', exampleEn: 'I am too tired to walk anymore.', exampleJa: '疲れすぎて、もう歩けません。' },
+      { id: 'g30', category: '文法', prompt: 'She speaks English (   ) well.', sub: '「彼女はとても上手に英語を話します」', options: ['very', 'much', 'many', 'more'], answer: 0, explanation: 'well（上手に）のような副詞を強めるときは very を使います。', exampleEn: 'She speaks English very well.', exampleJa: '彼女はとても上手に英語を話します。' }
+    ];
+
+    const TOTAL_DAYS = 14;
+    const VOCAB_LIST = QUESTIONS.filter(q => q.category === '単語');
+    const PHRASE_LIST = QUESTIONS.filter(q => q.category === '熟語');
+    const GRAMMAR_LIST = QUESTIONS.filter(q => q.category === '文法');
+        sub: '次の英単語の意味として最も近いものはどれでしょう？',
+        options: ['招待', '情報', '準備', '記憶'],
+        answer: 1,
+        explanation: 'information（インフォメーション）は「情報・案内」。駅やデパートの案内所でも見かけますね。',
+        exampleEn: 'Thank you for the useful information.',
+        exampleJa: '役立つ情報をありがとうございます。'
+      },
+      {
+        id: 'v14', category: '単語',
+        prompt: 'abroad',
+        sub: '次の英単語の意味として最も近いものはどれでしょう？',
+        options: ['田舎に', '海外へ', '自宅に', '近くに'],
+        answer: 1,
+        explanation: 'abroad（アブロード）は「海外へ・外国で」。go abroad（海外へ行く）は定番表現です。',
+        exampleEn: 'My granddaughter wants to study abroad.',
+        exampleJa: '私の孫娘は海外に留学したがっています。'
+      },
+      {
+        id: 'v15', category: '単語',
+        prompt: 'prepare',
+        sub: '次の英単語の意味として最も近いものはどれでしょう？',
+        options: ['準備する', '片付ける', '応援する', '記念する'],
+        answer: 0,
+        explanation: 'prepare（プリペア）は「準備する」。prepare for 〜（〜の準備をする）で覚えましょう。',
+        exampleEn: 'She is preparing dinner in the kitchen.',
+        exampleJa: '彼女は台所で夕食の準備をしています。'
+      },
+
+      // --- 文法・熟語問題（10問） ---
+      {
+        id: 'g1', category: '文法',
+        prompt: 'I am looking forward to (   ) you again.',
+        sub: '「またお会いできるのを楽しみにしています」にするには？',
+        options: ['see', 'seeing', 'saw', 'seen'],
+        answer: 1,
+        explanation: 'look forward to の後ろは「〜ing（動名詞）」が来ます！英検準2級の定番ひっかけ問題です。',
+        exampleEn: 'I am looking forward to seeing you again.',
+        exampleJa: 'またお会いできるのを楽しみにしています。'
+      },
+      {
+        id: 'g2', category: '文法',
+        prompt: 'My father used (   ) tennis every Sunday.',
+        sub: '「父は以前、毎週日曜日にテニスをしていました」',
+        options: ['play', 'to play', 'playing', 'played'],
+        answer: 1,
+        explanation: 'used to ＋動詞の原形 で「以前はよく〜していた」という意味になります。',
+        exampleEn: 'My father used to play tennis every Sunday.',
+        exampleJa: '父は以前、毎週日曜日にテニスをしていました。'
+      },
+      {
+        id: 'g3', category: '文法',
+        prompt: 'This book is (   ) than that one.',
+        sub: '「この本はあの本よりおもしろいです」',
+        options: ['interesting', 'more interesting', 'most interesting', 'interestinger'],
+        answer: 1,
+        explanation: 'interesting のように長い単語の比較級は、前に more をつけて more interesting にします。',
+        exampleEn: 'This book is more interesting than that one.',
+        exampleJa: 'この本はあの本よりおもしろいです。'
+      },
+      {
+        id: 'g4', category: '文法',
+        prompt: 'I have (   ) in Aizu for ten years.',
+        sub: '「私は10年間会津に住んでいます」（現在完了形）',
+        options: ['live', 'living', 'lived', 'lives'],
+        answer: 2,
+        explanation: 'have ＋ 過去分詞（lived）で「ずっと〜している」という現在完了形になります。',
+        exampleEn: 'I have lived in Aizu for ten years.',
+        exampleJa: '私は10年間会津に住んでいます。'
+      },
+      {
+        id: 'g5', category: '文法',
+        prompt: 'It is important (   ) walk every day.',
+        sub: '「毎日歩くことは大切です」',
+        options: ['to', 'for', 'of', 'in'],
+        answer: 0,
+        explanation: 'It is ＋形容詞＋ to ＋動詞の原形 で「〜することは…です」という便利な文の形です。',
+        exampleEn: 'It is important to walk every day.',
+        exampleJa: '毎日歩くことは大切です。'
+      },
+      {
+        id: 'g6', category: '文法',
+        prompt: 'You should (   ) enough water in summer.',
+        sub: '「夏は十分に水を飲むべきです」',
+        options: ['drink', 'to drink', 'drinking', 'drank'],
+        answer: 0,
+        explanation: 'should（〜すべき）などの助動詞の後ろは、いつでも「動詞の原形」です！',
+        exampleEn: 'You should drink enough water in summer.',
+        exampleJa: '夏は十分に水を飲むべきです。'
+      },
+      {
+        id: 'g7', category: '文法',
+        prompt: 'Have you (   ) been to Hokkaido?',
+        sub: '「あなたは今までに北海道へ行ったことがありますか？」',
+        options: ['ever', 'yet', 'ago', 'last'],
+        answer: 0,
+        explanation: 'Have you ever been to 〜 ? で「今までに〜へ行ったことがありますか？」とたずねます。',
+        exampleEn: 'Have you ever been to Hokkaido?',
+        exampleJa: 'あなたは今までに北海道へ行ったことがありますか？'
+      },
+      {
+        id: 'g8', category: '文法',
+        prompt: 'If it (   ) tomorrow, I will stay home.',
+        sub: '「もし明日雨が降ったら、家にいます」',
+        options: ['rain', 'rains', 'will rain', 'rained'],
+        answer: 1,
+        explanation: 'If（もし〜なら）の文の中では、未来のことでも現在形（rains）を使います。',
+        exampleEn: 'If it rains tomorrow, I will stay home.',
+        exampleJa: 'もし明日雨が降ったら、家にいます。'
+      },
+      {
+        id: 'g9', category: '文法',
+        prompt: 'This song is (   ) by many people.',
+        sub: '「この歌は多くの人に愛されています」（受け身）',
+        options: ['love', 'loving', 'loved', 'loves'],
+        answer: 2,
+        explanation: 'be動詞 ＋ 過去分詞（loved）で「〜される（受け身）」の意味になります。',
+        exampleEn: 'This song is loved by many people.',
+        exampleJa: 'この歌は多くの人に愛されています。'
+      },
+      {
+        id: 'g10', category: '文法',
+        prompt: 'Can you tell me (   ) to go to the station?',
+        sub: '「駅への行き方を教えていただけますか？」',
+        options: ['what', 'how', 'who', 'where'],
+        answer: 1,
+        explanation: 'how to 〜 で「〜する方法・やり方」という意味になります。旅行でも役立ちますね！',
+        exampleEn: 'Can you tell me how to go to the station?',
+        exampleJa: '駅への行き方を教えていただけますか？'
+      }
+    ];
+
+    // 1行英語日記テーマ
+    const DIARY_THEMES = [
+      {
+        id: 'weather', label: '今日の天気', icon: '☀️',
+        ja: '今日は［　　］でした。',
+        prefix: 'Today was ', suffix: '.',
+        words: [
+          { en: 'sunny', ja: '晴れ' },
+          { en: 'cloudy', ja: 'くもり' },
+          { en: 'rainy', ja: '雨' },
+          { en: 'snowy', ja: '雪' },
+          { en: 'warm', ja: 'あたたかい' },
+          { en: 'cold', ja: 'さむい' }
+        ],
+        tip: '「It was sunny today.」と言い換えることもできますよ。'
+      },
+      {
+        id: 'feeling', label: '気分・体調', icon: '😊',
+        ja: '今日の気分は［　　］です。',
+        prefix: 'I feel ', suffix: ' today.',
+        words: [
+          { en: 'good', ja: 'いい' },
+          { en: 'happy', ja: 'うれしい' },
+          { en: 'great', ja: '最高' },
+          { en: 'tired', ja: 'ちょっと疲れ' },
+          { en: 'sleepy', ja: 'ねむい' },
+          { en: 'relaxed', ja: 'リラックス' }
+        ],
+        tip: '疲れた日は「I feel tired.」でOK。正直に書くのが長続きのコツです！'
+      },
+      {
+        id: 'food', label: '食べたもの', icon: '🍵',
+        ja: '今日、私は［　　］を食べました。',
+        prefix: 'I ate ', suffix: ' today.',
+        words: [
+          { en: 'rice', ja: 'ごはん' },
+          { en: 'bread', ja: 'パン' },
+          { en: 'soba', ja: 'おそば' },
+          { en: 'ramen', ja: 'ラーメン' },
+          { en: 'fish', ja: 'お魚' },
+          { en: 'an apple', ja: 'りんご' }
+        ],
+        tip: 'eat（食べる）の過去形が ate（エイト）です。「It was delicious!（おいしかった！）」を足しても素敵ですね。'
+      },
+      {
+        id: 'activity', label: '今日したこと', icon: '🚶',
+        ja: '今日は［　　］を楽しみました。',
+        prefix: 'I enjoyed ', suffix: ' today.',
+        words: [
+          { en: 'walking', ja: 'お散歩' },
+          { en: 'reading', ja: '読書' },
+          { en: 'cooking', ja: 'お料理' },
+          { en: 'shopping', ja: 'お買い物' },
+          { en: 'music', ja: '音楽' },
+          { en: 'studying English', ja: '英語学習' }
+        ],
+        tip: 'enjoy の後ろは「〜ing（動名詞）」がよく来ます。準2級の文法にもバッチリつながります！'
+      }
+    ];
+
+    const OWL_TIPS = [
+      '今日もいい一日ですね！無理せず、15分だけ楽しく英語にふれてみましょう。',
+      '1日1問でも立派な前進です。続けること自体が本当に素晴らしいんですよ。',
+      '間違えても大丈夫！まちがえた場所は、いちばん伸びるチャンスです。',
+      '「おおきい」文字サイズにすると、さらに読みやすくなりますよ。',
+      '声に出して読んでみると、記憶にぐっと残りやすくなりますよ。',
+      '今日も来てくれてありがとうございます！ホゥ先生もうれしいです。'
+    ];
+
+    // =====================================================
+    // 2. 状態管理（localStorage 保存）
+    // =====================================================
+    const STORAGE_KEY = 'hou_sensei_eiken_p2_v1';
+
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function loadState() {
+      const defaultState = {
+        streak: 0,
+        lastStudyDate: null,
+        totalMinutes: 0,
+        studiedDates: [], // ['2026-12-29', ...]
+        todayLessonDone: null, // 日付文字列
+        todayDiaryDone: null,  // 日付文字列
+        reviewIds: [],         // 復習待ちの問題ID
+        masteredIds: [],       // 一度正解してマスターした問題ID
+        currentDay: 1,         // 1〜14
+        completedDays: [],     // クリアしたDay番号の配列
+        diaries: [],           // { date, en, ja }
+        fontSize: 'normal'
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState;
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return defaultState;
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // 保存できない環境ではスキップ
+      }
+    }
+
+    function markStudiedToday(addMinutes = 0) {
+      const today = getTodayStr();
+      if (!state.studiedDates.includes(today)) {
+        state.studiedDates.push(today);
+        // 連続日数の計算
+        if (state.lastStudyDate) {
+          const prev = new Date(state.lastStudyDate);
+          const curr = new Date(today);
+          const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+          if (diffDays === 1) {
+            state.streak += 1;
+          } else if (diffDays > 1) {
+            state.streak = 1;
+          }
+        } else {
+          state.streak = 1;
+        }
+        state.lastStudyDate = today;
+      }
+      if (addMinutes > 0) {
+        state.totalMinutes += addMinutes;
+      }
+      saveState();
+    }
+
+    // =====================================================
+    // 3. UI・画面遷移
+    // =====================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+
+    function setOwlMessage(msg) {
+      document.getElementById('owl-message').textContent = msg;
+    }
+
+    function pokeOwl() {
+      const msg = OWL_TIPS[Math.floor(Math.random() * OWL_TIPS.length)];
+      setOwlMessage(msg);
+    }
+
+    const VIEWS = ['home', 'quiz', 'complete', 'diary', 'review', 'course', 'records'];
+
+    function navigate(viewName) {
+      stopQuizTimer();
+      VIEWS.forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewName === 'home') {
+        renderHome();
+        setOwlMessage('今日もいい一日ですね！無理せず、15分だけ楽しく英語にふれてみましょう。');
+      } else if (viewName === 'diary') {
+        renderDiaryView();
+        setOwlMessage('ボタンをぽちっと選ぶだけでも立派な英語日記です。気軽にやってみましょう！');
+      } else if (viewName === 'review') {
+        renderReviewView();
+        setOwlMessage('まちがえた問題をもう一度見なおすのは、とても良い学習法ですね！');
+      } else if (viewName === 'course') {
+        renderCourseView();
+        setOwlMessage('どのDayからでも自由に挑戦できますよ。ご自身のペースで進めましょう！');
+      } else if (viewName === 'records') {
+        renderRecordsView();
+        setOwlMessage('これまでの積み重ねがバッチリ見えますね。ご自身をたくさん褒めてあげてください！');
+      }
+    }
+
+    function renderHome() {
+      const today = getTodayStr();
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-minutes').textContent = state.totalMinutes;
+      document.getElementById('stat-review-count').textContent = state.reviewIds.length;
+
+      // Day表示
+      const curDay = Math.min(Math.max(state.currentDay || 1, 1), TOTAL_DAYS);
+      document.getElementById('home-current-day').textContent = `Day ${curDay}`;
+      document.getElementById('btn-daily-title').textContent = `Day ${curDay} の15分レッスン`;
+
+      // マスター進捗
+      const totalQ = QUESTIONS.length;
+      const masteredCount = state.masteredIds ? state.masteredIds.length : 0;
+      const masteredPct = Math.round((masteredCount / totalQ) * 100);
+      document.getElementById('stat-mastered').textContent = masteredCount;
+      document.getElementById('stat-total-q').textContent = totalQ;
+      document.getElementById('stat-mastered-pct').textContent = masteredPct;
+      document.getElementById('mastered-progress-bar').style.width = `${masteredPct}%`;
+
+      const badge = document.getElementById('btn-review-badge');
+      if (state.reviewIds.length > 0) {
+        badge.textContent = state.reviewIds.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const lessonDone = state.todayLessonDone === today;
+      const diaryDone = state.todayDiaryDone === today;
+      document.getElementById('today-lesson-done').textContent = lessonDone ? 'クリア💮' : 'まだ';
+      document.getElementById('today-diary-done').textContent = diaryDone ? 'クリア💮' : 'まだ';
+
+      let pct = 0;
+      if (lessonDone) pct += 60;
+      if (diaryDone) pct += 40;
+      document.getElementById('today-progress-bar').style.width = pct + '%';
+
+      const statusBadge = document.getElementById('today-status-badge');
+      if (pct === 100) {
+        statusBadge.textContent = '今日の目標クリア！';
+        statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-sage text-white';
+      } else if (pct > 0) {
+        statusBadge.textContent = 'あと少し！';
+        statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-warmOrangeLight text-warmOrange';
+      } else {
+        statusBadge.textContent = 'まだこれから';
+        statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-creamDark text-textMuted';
+      }
+    }
+
+    // =====================================================
+    // 4. 音声読み上げ（Web Speech API）
+    // =====================================================
+    function speakText(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('このブラウザは音声読み上げに対応していません');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentQuestion(rate) {
+      const q = quizQuestions[quizIndex];
+      if (!q) return;
+      const clean = q.prompt.replace(/\(\s*\)/g, 'blank');
+      speakText(clean, rate);
+    }
+
+    function speakExample(rate) {
+      const q = quizQuestions[quizIndex];
+      if (!q) return;
+      speakText(q.exampleEn, rate);
+    }
+
+    // =====================================================
+    // 5. クイズ機能（レッスン / 復習）
+    let quizMode = 'daily'; // 'daily' | 'review' | 'course'
+    let quizDayNum = 1;
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let quizTimerInterval = null;
+    let quizSeconds = 0;
+    function getQuestionsForDay(dayNum) {
+      // 単語4問 + 熟語2問 + 文法2問 = 計8問（Dayごとにスライドして重複を減らす）
+      const vStart = ((dayNum - 1) * 4) % VOCAB_LIST.length;
+      const pStart = ((dayNum - 1) * 2) % PHRASE_LIST.length;
+      const gStart = ((dayNum - 1) * 2) % GRAMMAR_LIST.length;
+      const pick = (list, start, count) => {
+        const res = [];
+        for (let i = 0; i < count; i++) {
+          res.push(list[(start + i) % list.length]);
+        }
+        return res;
+      };
+      return [
+        ...pick(VOCAB_LIST, vStart, 4),
+        ...pick(PHRASE_LIST, pStart, 2),
+        ...pick(GRAMMAR_LIST, gStart, 2)
+      ];
+    }
+
+    function startDailyLesson() {
+      const mastered = new Set(state.masteredIds || []);
+      const pickSmart = (list, count) => {
+        const unmastered = shuffle(list.filter(q => !mastered.has(q.id)));
+        const rest = shuffle(list.filter(q => mastered.has(q.id)));
+        return [...unmastered, ...rest].slice(0, count);
+      };
+
+      quizMode = 'daily';
+      quizDayNum = state.currentDay || 1;
+      quizQuestions = [
+        ...pickSmart(VOCAB_LIST, 4),
+        ...pickSmart(PHRASE_LIST, 2),
+        ...pickSmart(GRAMMAR_LIST, 2)
+      ];
+      quizIndex = 0;
+      quizScore = 0;
+      navigate('quiz');
+      startQuizTimer();
+      if (mastered.size >= QUESTIONS.length) {
+        setOwlMessage('全問マスターおめでとうございます！今回は復習を兼ねた周回チャレンジですよ。');
+      } else {
+        setOwlMessage(`Day ${quizDayNum} のスタートです！まだ解いていない問題を優先してお出ししますね。`);
+      }
+      renderQuestion();
+    }
+
+    function startCourseDay(dayNum) {
+      quizMode = 'course';
+      quizDayNum = dayNum;
+      quizQuestions = getQuestionsForDay(dayNum);
+      quizIndex = 0;
+      quizScore = 0;
+      navigate('quiz');
+      startQuizTimer();
+      setOwlMessage(`さんぽコース「Day ${dayNum}」の8問に挑戦しましょう！`);
+      renderQuestion();
+    }
+
+    function startReviewQuiz() {
+      const items = QUESTIONS.filter(q => state.reviewIds.includes(q.id));
+      if (items.length === 0) return;
+      quizMode = 'review';
+      quizQuestions = shuffle(items);
+      quizIndex = 0;
+      quizScore = 0;
+      navigate('quiz');
+      startQuizTimer();
+      setOwlMessage('復習タイムですね！正解できたらリストから「卒業」できますよ。');
+      renderQuestion();
+    }
+
+    function confirmLeaveQuiz() {
+      navigate('home');
+    }
+
+    function renderQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[quizIndex];
+      document.getElementById('quiz-current').textContent = quizIndex + 1;
+      document.getElementById('quiz-total').textContent = quizQuestions.length;
+      const pct = (quizIndex / quizQuestions.length) * 100;
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+      document.getElementById('quiz-category').textContent =
+        q.category === '単語' ? '単語問題' : (q.category === '熟語' ? '熟語問題' : '文法問題');
+      document.getElementById('quiz-prompt').textContent = q.prompt;
+      document.getElementById('quiz-sub').textContent = q.sub;
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-push w-full text-left bg-cream hover:bg-creamDark border-2 border-creamDark rounded-2xl px-5 py-4 text-lg font-bold text-textMain flex items-center gap-3';
+        btn.innerHTML = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white text-sageDark text-sm font-black shrink-0">${idx + 1}</span><span>${opt}</span>`;
+        btn.onclick = () => selectAnswer(idx, btn);
+        optionsEl.appendChild(btn);
+      });
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+    }
+
+    function selectAnswer(idx, clickedBtn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizQuestions[quizIndex];
+      const isCorrect = idx === q.answer;
+      const optionBtns = document.getElementById('quiz-options').querySelectorAll('button');
+
+      optionBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) {
+          b.className = 'w-full text-left bg-sageLight border-2 border-sage rounded-2xl px-5 py-4 text-lg font-black text-sageDark flex items-center gap-3';
+        } else if (i === idx && !isCorrect) {
+          b.className = 'w-full text-left bg-warmOrangeLight border-2 border-warmOrange rounded-2xl px-5 py-4 text-lg font-bold text-warmOrangeDark flex items-center gap-3';
+        } else {
+          b.className = 'w-full text-left bg-cream/50 border-2 border-creamDark/60 rounded-2xl px-5 py-4 text-lg font-bold text-textMuted opacity-70 flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbTitle = document.getElementById('feedback-title');
+
+      if (isCorrect) {
+        quizScore += 1;
+        fb.className = 'rounded-2xl p-4 sm:p-5 border-2 border-sage bg-sageLight space-y-3';
+        fbIcon.textContent = '⭕';
+        fbTitle.textContent = 'せいかい！素晴らしいです！';
+        fbTitle.className = 'text-lg sm:text-xl font-black text-sageDark';
+        setOwlMessage('お見事です！その調子で楽しみながら進めましょう。');
+
+        // マスター済みとして記録
+        if (!state.masteredIds) state.masteredIds = [];
+        if (!state.masteredIds.includes(q.id)) {
+          state.masteredIds.push(q.id);
+          saveState();
+        }
+
+        // 復習リストにあれば外す
+        if (state.reviewIds.includes(q.id)) {
+          state.reviewIds = state.reviewIds.filter(id => id !== q.id);
+          saveState();
+          if (quizMode === 'review') {
+            showToast('「覚えた！」復習ノートから卒業しました🎉');
+          }
+        }
+      } else {
+        fb.className = 'rounded-2xl p-4 sm:p-5 border-2 border-warmOrange bg-warmOrangeLight space-y-3';
+        fbIcon.textContent = '🌱';
+        fbTitle.textContent = 'おしい！ここがのびしろです';
+        fbTitle.className = 'text-lg sm:text-xl font-black text-warmOrangeDark';
+        setOwlMessage('間違えても大丈夫！それが成長の証です。復習ノートに入れておきましたよ。');
+
+        if (!state.reviewIds.includes(q.id)) {
+          state.reviewIds.push(q.id);
+          saveState();
+        }
+      }
+
+      document.getElementById('feedback-explanation').textContent = q.explanation;
+      document.getElementById('feedback-example-en').textContent = q.exampleEn;
+      document.getElementById('feedback-example-ja').textContent = q.exampleJa;
+      document.getElementById('btn-next-question').textContent =
+      if (quizMode === 'daily' || quizMode === 'course') {
+        state.todayLessonDone = today;
+        if (!state.completedDays) state.completedDays = [];
+        if (!state.completedDays.includes(quizDayNum)) {
+          state.completedDays.push(quizDayNum);
+        }
+        if (quizMode === 'daily') {
+          if (state.currentDay < TOTAL_DAYS) {
+            state.currentDay += 1;
+          } else {
+            state.currentDay = 1;
+          }
+        }
+        markStudiedToday(15);
+        document.getElementById('complete-time-box').classList.remove('hidden');
+
+        const allMastered = state.masteredIds && state.masteredIds.length >= QUESTIONS.length;
+        if (allMastered) {
+          document.getElementById('complete-message').textContent =
+            `🎊 周回クリア！全${QUESTIONS.length}問をマスターしました！本当に素晴らしい努力です。これからも復習を兼ねて楽しく続けましょう。`;
+          setOwlMessage('全問マスターなんて大快挙です！ホゥ先生、感激していますよ！');
+        } else {
+          document.getElementById('complete-message').textContent =
+            `Day ${quizDayNum} の15分レッスンをやりきりましたね！累積学習時間に＋15分記録し、花丸スタンプを押しました。次は Day ${state.currentDay} です！`;
+          setOwlMessage('お疲れ様でした！今日も一歩前進ですね。ホゥ先生もとっても誇らしいです！');
+        }
+      } else {
+        markStudiedToday(5);
+        document.getElementById('complete-time-box').classList.add('hidden');
+        document.getElementById('complete-message').textContent =
+          '復習チャレンジお疲れ様でした！くり返し見なおすことで、確実に力になっていますよ。';
+        setOwlMessage('苦手な問題に向き合う姿、本当に素敵です！');
+      }
+
+      VIEWS.forEach(v => document.getElementById(`view-${v}`).classList.add('hidden'));
+      document.getElementById('view-complete').classList.remove('hidden');
+    }
+
+    // =====================================================
+    // 6. 1行英語日記
+    // =====================================================
+    let selectedThemeId = DIARY_THEMES[0].id;
+    let selectedDiaryWord = '';
+
+    function renderDiaryView() {
+      const tabs = document.getElementById('diary-theme-tabs');
+      tabs.innerHTML = '';
+      DIARY_THEMES.forEach(t => {
+        const active = t.id === selectedThemeId;
+        const btn = document.createElement('button');
+        btn.className = active
+          ? 'px-4 py-2 rounded-full font-black text-sm bg-sage text-white border-2 border-sage'
+          : 'px-4 py-2 rounded-full font-bold text-sm bg-cream text-textMain border-2 border-creamDark hover:border-sage/50';
+        btn.textContent = `${t.icon} ${t.label}`;
+        btn.onclick = () => {
+          selectedThemeId = t.id;
+          selectedDiaryWord = '';
+          document.getElementById('diary-custom-input').value = '';
+          document.getElementById('diary-result').classList.add('hidden');
+          renderDiaryView();
+        };
+        tabs.appendChild(btn);
+      });
+
+      const theme = DIARY_THEMES.find(t => t.id === selectedThemeId);
+      document.getElementById('diary-template-ja').textContent = theme.ja;
+      document.getElementById('diary-prefix').textContent = theme.prefix;
+      document.getElementById('diary-suffix').textContent = theme.suffix;
+      document.getElementById('diary-blank').textContent = selectedDiaryWord || '　　　';
+
+      const chips = document.getElementById('diary-word-chips');
+      chips.innerHTML = '';
+      theme.words.forEach(w => {
+        const isSel = selectedDiaryWord === w.en;
+        const btn = document.createElement('button');
+        btn.className = isSel
+          ? 'px-4 py-2.5 rounded-2xl font-black text-base bg-warmOrange text-white border-2 border-warmOrange shadow-sm'
+          : 'px-4 py-2.5 rounded-2xl font-bold text-base bg-cream hover:bg-warmOrangeLight text-textMain border-2 border-creamDark';
+        btn.innerHTML = `${w.en} <span class="text-xs opacity-80">(${w.ja})</span>`;
+        btn.onclick = () => {
+          selectedDiaryWord = w.en;
+          document.getElementById('diary-custom-input').value = '';
+          document.getElementById('diary-blank').textContent = w.en;
+          renderDiaryView();
+        };
+        chips.appendChild(btn);
+      });
+    }
+
+    function onDiaryCustomInput(val) {
+      selectedDiaryWord = val.trim();
+      document.getElementById('diary-blank').textContent = selectedDiaryWord || '　　　';
+    }
+
+    function submitDiary() {
+      const theme = DIARY_THEMES.find(t => t.id === selectedThemeId);
+      if (!selectedDiaryWord) {
+        showToast('単語ボタンを押すか、文字を入力してみてくださいね');
+        return;
+      }
+      const completedEn = `${theme.prefix}${selectedDiaryWord}${theme.suffix}`;
+      const today = getTodayStr();
+
+      state.diaries.unshift({
+        date: today,
+        en: completedEn,
+        theme: theme.label
+      });
+      state.todayDiaryDone = today;
+      markStudiedToday(0);
+
+      document.getElementById('diary-completed-en').textContent = completedEn;
+      document.getElementById('diary-owl-comment').textContent =
+        `とっても自然な英文が書けましたね！💮 ワンポイント：${theme.tip}`;
+      document.getElementById('diary-result').classList.remove('hidden');
+      setOwlMessage('英語で1行日記が書けました！この調子で少しずつ表現を増やしていきましょう。');
+      showToast('1行日記を保存しました！');
+    }
+
+    function speakDiaryResult() {
+      const text = document.getElementById('diary-completed-en').textContent;
+      if (text) speakText(text, 0.85);
+    }
+
+    // =====================================================
+    // 7. まちがい復習ノート
+    // =====================================================
+    function renderReviewView() {
+      const emptyEl = document.getElementById('review-empty');
+      const contentEl = document.getElementById('review-content');
+      const listEl = document.getElementById('review-list');
+    function renderCourseView() {
+      const grid = document.getElementById('course-grid');
+      grid.innerHTML = '';
+      const completed = new Set(state.completedDays || []);
+      const curDay = state.currentDay || 1;
+
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        const isDone = completed.has(d);
+        const isCur = d === curDay;
+        const card = document.createElement('button');
+        card.className = `btn-push w-full text-left rounded-2xl p-4 border-2 flex items-center justify-between gap-3 ${
+          isCur
+            ? 'bg-warmOrangeLight border-warmOrange'
+            : (isDone ? 'bg-sageLight/60 border-sage/40' : 'bg-white border-creamDark hover:border-sage/40')
+        }`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg font-black text-textMain">Day ${d}</span>
+              ${isCur ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-warmOrange text-white">今日のおすすめ</span>' : ''}
+            </div>
+            <p class="text-xs font-bold text-textMuted mt-0.5">単語4問 ＋ 熟語2問 ＋ 文法2問</p>
+          </div>
+          <span class="text-2xl">${isDone ? '💮' : (isCur ? '🌟' : '▶️')}</span>
+        `;
+        card.onclick = () => startCourseDay(d);
+        grid.appendChild(card);
+      }
+    }
+
+    // =====================================================
+    // 8. これまでの記録（スタンプカレンダー＆日記履歴）
+    // =====================================================
+    function renderRecordsView() {
+      const totalQ = QUESTIONS.length;
+      const masteredCount = state.masteredIds ? state.masteredIds.length : 0;
+      const masteredPct = Math.round((masteredCount / totalQ) * 100);
+      document.getElementById('records-mastered').textContent = masteredCount;
+      document.getElementById('records-total-q').textContent = totalQ;
+      document.getElementById('records-mastered-pct').textContent = masteredPct;
+      document.getElementById('records-mastered-bar').style.width = `${masteredPct}%`;
+
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      document.getElementById('calendar-title').textContent = `${year}年 ${month + 1}月のスタンプ帳`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const lastDate = new Date(year, month + 1, 0).getDate();
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += '<div></div>';
+      }
+      const todayStr = getTodayStr();
+      for (let d = 1; d <= lastDate; d++) {
+        const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const studied = state.studiedDates.includes(ds);
+        const isToday = ds === todayStr;
+        const cell = document.createElement('div');
+        cell.className = `aspect-square rounded-xl flex flex-col items-center justify-center border ${
+          isToday ? 'border-2 border-warmOrange bg-warmOrangeLight/40' : 'border-creamDark bg-cream/40'
+        }`;
+        cell.innerHTML = `
+          <span class="text-[11px] font-bold text-textMuted leading-none">${d}</span>
+          <span class="text-lg sm:text-xl leading-none mt-0.5">${studied ? '💮' : ''}</span>
+        `;
+        grid.appendChild(cell);
+      }
+
+      const diaryList = document.getElementById('diary-history-list');
+      diaryList.innerHTML = '';
+      if (state.diaries.length === 0) {
+        diaryList.innerHTML = '<p class="text-sm font-bold text-textMuted text-center py-4">まだ日記はありません。「1行英語日記」から気軽に書いてみましょう！</p>';
+      } else {
+        state.diaries.slice(0, 20).forEach(entry => {
+          const item = document.createElement('div');
+          item.className = 'bg-cream rounded-2xl p-4 border border-creamDark flex items-center justify-between gap-3';
+          item.innerHTML = `
+            <div>
+              <p class="text-xs font-bold text-textMuted">${entry.date}（${entry.theme}）</p>
+              <p class="text-base sm:text-lg font-black text-sageDark mt-0.5">${entry.en}</p>
+            </div>
+            <button class="shrink-0 w-10 h-10 rounded-full bg-white border border-creamDark flex items-center justify-center text-lg hover:bg-sageLight" onclick="speakText('${entry.en.replace(/'/g, "\\'")}', 0.85)" title="読み上げる">
+              🔊
+            </button>
+          `;
+          diaryList.appendChild(item);
+        });
+      }
+    }
+
+    // 初期化
+    window.addEventListener('DOMContentLoaded', () => {
+      setFontSize(state.fontSize || 'normal');
+      renderHome();
+    });
+  </script>
+</body>
+</html>
