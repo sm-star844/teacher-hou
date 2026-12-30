@@ -653,136 +653,6 @@
     const VOCAB_LIST = QUESTIONS.filter(q => q.category === '単語');
     const PHRASE_LIST = QUESTIONS.filter(q => q.category === '熟語');
     const GRAMMAR_LIST = QUESTIONS.filter(q => q.category === '文法');
-        sub: '次の英単語の意味として最も近いものはどれでしょう？',
-        options: ['招待', '情報', '準備', '記憶'],
-        answer: 1,
-        explanation: 'information（インフォメーション）は「情報・案内」。駅やデパートの案内所でも見かけますね。',
-        exampleEn: 'Thank you for the useful information.',
-        exampleJa: '役立つ情報をありがとうございます。'
-      },
-      {
-        id: 'v14', category: '単語',
-        prompt: 'abroad',
-        sub: '次の英単語の意味として最も近いものはどれでしょう？',
-        options: ['田舎に', '海外へ', '自宅に', '近くに'],
-        answer: 1,
-        explanation: 'abroad（アブロード）は「海外へ・外国で」。go abroad（海外へ行く）は定番表現です。',
-        exampleEn: 'My granddaughter wants to study abroad.',
-        exampleJa: '私の孫娘は海外に留学したがっています。'
-      },
-      {
-        id: 'v15', category: '単語',
-        prompt: 'prepare',
-        sub: '次の英単語の意味として最も近いものはどれでしょう？',
-        options: ['準備する', '片付ける', '応援する', '記念する'],
-        answer: 0,
-        explanation: 'prepare（プリペア）は「準備する」。prepare for 〜（〜の準備をする）で覚えましょう。',
-        exampleEn: 'She is preparing dinner in the kitchen.',
-        exampleJa: '彼女は台所で夕食の準備をしています。'
-      },
-
-      // --- 文法・熟語問題（10問） ---
-      {
-        id: 'g1', category: '文法',
-        prompt: 'I am looking forward to (   ) you again.',
-        sub: '「またお会いできるのを楽しみにしています」にするには？',
-        options: ['see', 'seeing', 'saw', 'seen'],
-        answer: 1,
-        explanation: 'look forward to の後ろは「〜ing（動名詞）」が来ます！英検準2級の定番ひっかけ問題です。',
-        exampleEn: 'I am looking forward to seeing you again.',
-        exampleJa: 'またお会いできるのを楽しみにしています。'
-      },
-      {
-        id: 'g2', category: '文法',
-        prompt: 'My father used (   ) tennis every Sunday.',
-        sub: '「父は以前、毎週日曜日にテニスをしていました」',
-        options: ['play', 'to play', 'playing', 'played'],
-        answer: 1,
-        explanation: 'used to ＋動詞の原形 で「以前はよく〜していた」という意味になります。',
-        exampleEn: 'My father used to play tennis every Sunday.',
-        exampleJa: '父は以前、毎週日曜日にテニスをしていました。'
-      },
-      {
-        id: 'g3', category: '文法',
-        prompt: 'This book is (   ) than that one.',
-        sub: '「この本はあの本よりおもしろいです」',
-        options: ['interesting', 'more interesting', 'most interesting', 'interestinger'],
-        answer: 1,
-        explanation: 'interesting のように長い単語の比較級は、前に more をつけて more interesting にします。',
-        exampleEn: 'This book is more interesting than that one.',
-        exampleJa: 'この本はあの本よりおもしろいです。'
-      },
-      {
-        id: 'g4', category: '文法',
-        prompt: 'I have (   ) in Aizu for ten years.',
-        sub: '「私は10年間会津に住んでいます」（現在完了形）',
-        options: ['live', 'living', 'lived', 'lives'],
-        answer: 2,
-        explanation: 'have ＋ 過去分詞（lived）で「ずっと〜している」という現在完了形になります。',
-        exampleEn: 'I have lived in Aizu for ten years.',
-        exampleJa: '私は10年間会津に住んでいます。'
-      },
-      {
-        id: 'g5', category: '文法',
-        prompt: 'It is important (   ) walk every day.',
-        sub: '「毎日歩くことは大切です」',
-        options: ['to', 'for', 'of', 'in'],
-        answer: 0,
-        explanation: 'It is ＋形容詞＋ to ＋動詞の原形 で「〜することは…です」という便利な文の形です。',
-        exampleEn: 'It is important to walk every day.',
-        exampleJa: '毎日歩くことは大切です。'
-      },
-      {
-        id: 'g6', category: '文法',
-        prompt: 'You should (   ) enough water in summer.',
-        sub: '「夏は十分に水を飲むべきです」',
-        options: ['drink', 'to drink', 'drinking', 'drank'],
-        answer: 0,
-        explanation: 'should（〜すべき）などの助動詞の後ろは、いつでも「動詞の原形」です！',
-        exampleEn: 'You should drink enough water in summer.',
-        exampleJa: '夏は十分に水を飲むべきです。'
-      },
-      {
-        id: 'g7', category: '文法',
-        prompt: 'Have you (   ) been to Hokkaido?',
-        sub: '「あなたは今までに北海道へ行ったことがありますか？」',
-        options: ['ever', 'yet', 'ago', 'last'],
-        answer: 0,
-        explanation: 'Have you ever been to 〜 ? で「今までに〜へ行ったことがありますか？」とたずねます。',
-        exampleEn: 'Have you ever been to Hokkaido?',
-        exampleJa: 'あなたは今までに北海道へ行ったことがありますか？'
-      },
-      {
-        id: 'g8', category: '文法',
-        prompt: 'If it (   ) tomorrow, I will stay home.',
-        sub: '「もし明日雨が降ったら、家にいます」',
-        options: ['rain', 'rains', 'will rain', 'rained'],
-        answer: 1,
-        explanation: 'If（もし〜なら）の文の中では、未来のことでも現在形（rains）を使います。',
-        exampleEn: 'If it rains tomorrow, I will stay home.',
-        exampleJa: 'もし明日雨が降ったら、家にいます。'
-      },
-      {
-        id: 'g9', category: '文法',
-        prompt: 'This song is (   ) by many people.',
-        sub: '「この歌は多くの人に愛されています」（受け身）',
-        options: ['love', 'loving', 'loved', 'loves'],
-        answer: 2,
-        explanation: 'be動詞 ＋ 過去分詞（loved）で「〜される（受け身）」の意味になります。',
-        exampleEn: 'This song is loved by many people.',
-        exampleJa: 'この歌は多くの人に愛されています。'
-      },
-      {
-        id: 'g10', category: '文法',
-        prompt: 'Can you tell me (   ) to go to the station?',
-        sub: '「駅への行き方を教えていただけますか？」',
-        options: ['what', 'how', 'who', 'where'],
-        answer: 1,
-        explanation: 'how to 〜 で「〜する方法・やり方」という意味になります。旅行でも役立ちますね！',
-        exampleEn: 'Can you tell me how to go to the station?',
-        exampleJa: '駅への行き方を教えていただけますか？'
-      }
-    ];
 
     // 1行英語日記テーマ
     const DIARY_THEMES = [
@@ -925,6 +795,32 @@
       saveState();
     }
 
+    function setFontSize(size) {
+      state.fontSize = size;
+      saveState();
+      const html = document.documentElement;
+      const btnNormal = document.getElementById('btn-font-normal');
+      const btnLarge = document.getElementById('btn-font-large');
+      if (size === 'large') {
+        html.classList.add('font-large');
+        btnLarge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition bg-sage text-white';
+        btnNormal.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition text-textMuted hover:text-textMain';
+      } else {
+        html.classList.remove('font-large');
+        btnNormal.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition bg-sage text-white';
+        btnLarge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition text-textMuted hover:text-textMain';
+      }
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
     // =====================================================
     // 3. UI・画面遷移
     // =====================================================
@@ -1055,6 +951,7 @@
 
     // =====================================================
     // 5. クイズ機能（レッスン / 復習）
+    // =====================================================
     let quizMode = 'daily'; // 'daily' | 'review' | 'course'
     let quizDayNum = 1;
     let quizQuestions = [];
@@ -1063,6 +960,27 @@
     let quizAnswered = false;
     let quizTimerInterval = null;
     let quizSeconds = 0;
+
+    function startQuizTimer() {
+      stopQuizTimer();
+      quizSeconds = 0;
+      const timerEl = document.getElementById('quiz-timer');
+      if (timerEl) timerEl.textContent = '00:00';
+      quizTimerInterval = setInterval(() => {
+        quizSeconds += 1;
+        const m = String(Math.floor(quizSeconds / 60)).padStart(2, '0');
+        const s = String(quizSeconds % 60).padStart(2, '0');
+        if (timerEl) timerEl.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function stopQuizTimer() {
+      if (quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+      }
+    }
+
     function getQuestionsForDay(dayNum) {
       // 単語4問 + 熟語2問 + 文法2問 = 計8問（Dayごとにスライドして重複を減らす）
       const vStart = ((dayNum - 1) * 4) % VOCAB_LIST.length;
@@ -1225,6 +1143,25 @@
       document.getElementById('feedback-example-en').textContent = q.exampleEn;
       document.getElementById('feedback-example-ja').textContent = q.exampleJa;
       document.getElementById('btn-next-question').textContent =
+        quizIndex + 1 < quizQuestions.length ? 'つぎの問題へ →' : '結果を見る 💮';
+      fb.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (quizIndex + 1 < quizQuestions.length) {
+        quizIndex += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      stopQuizTimer();
+      const today = getTodayStr();
+      document.getElementById('complete-score').textContent = quizScore;
+      document.getElementById('complete-total').textContent = quizQuestions.length;
+
       if (quizMode === 'daily' || quizMode === 'course') {
         state.todayLessonDone = today;
         if (!state.completedDays) state.completedDays = [];
@@ -1356,6 +1293,35 @@
       const emptyEl = document.getElementById('review-empty');
       const contentEl = document.getElementById('review-content');
       const listEl = document.getElementById('review-list');
+      const items = QUESTIONS.filter(q => state.reviewIds.includes(q.id));
+
+      if (items.length === 0) {
+        emptyEl.classList.remove('hidden');
+        contentEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+      document.getElementById('review-btn-count').textContent = items.length;
+
+      listEl.innerHTML = '';
+      items.forEach(q => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 border-2 border-creamDark space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-warmOrangeLight text-warmOrange">${q.category}</span>
+            <button class="text-xs font-bold text-sageDark hover:underline" onclick="speakText('${q.exampleEn.replace(/'/g, "\\'")}', 0.85)">🔊 例文をきく</button>
+          </div>
+          <p class="text-base sm:text-lg font-black text-textMain">${q.prompt}</p>
+          <p class="text-sm font-bold text-sageDark">こたえ：${q.options[q.answer]}</p>
+          <p class="text-xs sm:text-sm font-bold text-textMuted leading-relaxed">${q.explanation}</p>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
     function renderCourseView() {
       const grid = document.getElementById('course-grid');
       grid.innerHTML = '';
